@@ -42,6 +42,7 @@ foreach X in ftemp nilf hrs r_wage r_hifdip_eq r_hifefp_eq r_bnfapt ghmh {
 	}
 	if `ok' {
 		graph combine esw_sep esw_nosep, rows(1) ycommon xsize(10) ysize(5) graphregion(color(white)) name(es_`X', replace)
+		capture mkdir "`repo'\figures"
 		graph export "`repo'\figures\es_`X'.png", width(2400) replace
 		display as result "Written: `repo'\figures\es_`X'.png"
 	}
