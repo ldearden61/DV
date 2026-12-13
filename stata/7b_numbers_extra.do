@@ -348,6 +348,13 @@ foreach kk in 1 0 {
 	quietly count if cell == 1 & $childvar == `kk'
 	nxtxt t2_st_kids`kk'_py `=string(r(N), "%15.0fc")'
 }
+* ... and by education (left school at Year 11 or below = 1)
+foreach kk in 1 0 {
+	foreach v in ftemp nilf {
+		capture quietly svy, subpop(if cell == 1 & belowy11 == `kk'): mean `v'
+		if !_rc nxtxt t2_st_`=cond("`v'" == "ftemp", "ft", "nilf")'_lowed`kk'_pct `=string(100 * _b[`v'], "%4.0f")'
+	}
+}
 
 * Timing of the first PV relative to separation (ever-separated treated women)
 local tl1 "present"
@@ -373,6 +380,18 @@ quietly count if firstobs == 1 & pvyr_s < . & pvtime == 4 & pvtime_q == 2
 nxtxt tm_after_qearlier `r(N)'
 quietly count if firstobs == 1 & pvyr_s < . & pvtime == 4 & pvtime_q == 4
 nxtxt tm_after_qlater `r(N)'
+* Share of ever-separated treated women whose separation follows the first PV (partner present at the PV
+* interview, or PV before the separation in the same year), among those with known timing, by education before PV
+capture drop _lowedpre
+bys id: egen _lowedpre = max(cond(lastpre == 1, belowy11, .))
+foreach kk in 1 0 {
+	quietly count if firstobs == 1 & pvyr_s < . & inrange(pvtime, 1, 4) & _lowedpre == `kk'
+	local den = r(N)
+	quietly count if firstobs == 1 & pvyr_s < . & inlist(pvtime, 1, 2) & _lowedpre == `kk'
+	if `den' > 0 nxtxt tm_sepafter_lowed`kk'_pct `=string(100 * r(N) / `den', "%4.0f")'
+	nxtxt tm_known_lowed`kk' `=string(`den', "%15.0fc")'
+}
+drop _lowedpre
 
 * ---------------- sample counts ----------------
 use samplecounts, clear
