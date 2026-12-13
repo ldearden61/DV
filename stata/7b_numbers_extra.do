@@ -188,6 +188,24 @@ else {
 
 * ---------------- analysis data: partnership counts, Tables 1 and 2, timing of violence ----------------
 use "`newdatadir'\analysis_main", clear
+* Attrition (STEP 7 of 5a.prep.do): does PV predict leaving the survey? Logit AME and LPM, ever- and never-separated
+capture confirm variable attrit
+if _rc {
+	sort id year
+	by id: gen byte attrit = (_n == _N) & year < 2022
+}
+foreach g in s n {
+	capture noisily logit attrit dv age age_2 belowy11 $childvar i.hhstate if fdv_`g' < ., vce(cluster id)
+	if !_rc {
+		capture noisily margins, dydx(dv)
+		if !_rc {
+			matrix AT = r(table)
+			nxadd attr_ame_`g' `=AT[1,1]' `=AT[2,1]' ftemp `=AT[4,1]'
+		}
+	}
+	capture noisily regress attrit dv age age_2 belowy11 $childvar i.hhstate if fdv_`g' < ., vce(cluster id)
+	if !_rc nxadd attr_lpm_`g' `=_b[dv]' `=_se[dv]' ftemp
+}
 * Partnership-dated sample (the same steps as STEP 13 of 5_part3.do, without the estimation)
 preserve
 sort id year
