@@ -1,0 +1,921 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[12pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{setspace}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+
+
+% ---------------------------------------------------------------------------
+% Project additions
+% Numbers: every estimate in the text and tables is \val{key} or \val{key:field}
+% (field = est, se or abs). Their values are in numbers.tex, which Stata writes
+% (Dofiles\23_latex.do) from Reports\numbers.csv. Do not edit numbers.tex by hand.
+\makeatletter
+\newcommand{\val}[1]{\ifcsname val@#1\endcsname\csname val@#1\endcsname\else\textbf{\textcolor{orange}{??\detokenize{#1}}}\fi}
+\newcommand{\setval}[2]{\expandafter\def\csname val@#1\endcsname{#2}}
+\makeatother
+\input{numbers.tex}
+% Table columns: L = first (label) column, Y = centred number columns; \ycolw is set before each table.
+\newlength{\ycolw}
+\newcolumntype{L}{>{\raggedright\arraybackslash}p{0.28\linewidth}}
+\newcolumntype{Y}{>{\centering\arraybackslash}p{\ycolw}}
+% Drafting notes (remove before submission). To hide them all, use the second line instead.
+\newcommand{\drafting}[1]{{\color{orange}#1}}
+%\renewcommand{\drafting}[1]{}
+% Unicode characters used in the text (pdfLaTeX)
+\ifPDFTeX
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{2096}{\textsubscript{k}}
+\DeclareUnicodeCharacter{209A}{\textsubscript{p}}
+\DeclareUnicodeCharacter{209C}{\textsubscript{t}}
+\DeclareUnicodeCharacter{2099}{\textsubscript{n}}
+\DeclareUnicodeCharacter{209B}{\textsubscript{s}}
+\DeclareUnicodeCharacter{1D62}{\textsubscript{i}}
+\DeclareUnicodeCharacter{208A}{\textsubscript{+}}
+\DeclareUnicodeCharacter{2081}{\textsubscript{1}}
+\DeclareUnicodeCharacter{1D3E}{\textsuperscript{P}}
+\DeclareUnicodeCharacter{1DA0}{\textsuperscript{f}}
+\fi
+% ---------------------------------------------------------------------------
+
+\begin{document}
+\begin{center}
+{\Large \textbf{The Labour Market Consequences of Intimate Partner Violence: Evidence from Physical Violence Reports in Australian Panel Data}}
+\end{center}
+
+\begin{center}
+Bruce Chapman, Lorraine Dearden, and Matthew Taylor\footnote{Bruce Chapman and Matthew Taylor are at the Australian National University. Lorraine Dearden is at University College London. \drafting{{[}Add each author's position, in the form `X is a professor of economics at Y', and the corresponding author's email.{]}}
+
+  This paper forms part of the Anne Summers Research programme (https://www.annesummersresearch.com/), funded by a grant awarded to Professor Anne Summers by the Paul Ramsay Foundation, and contributed to Summers, Shortridge, and Sobeck (2025). It is the current version of Chapman and Taylor (2022), an earlier and largely descriptive paper from the same project; Lorraine Dearden joined the project to update its methods and analysis. The authors thank Anne Summers, Thomas Shortridge, and Mary Ann O'Loughlin, who were also part of this project, for their comments and support, and Kristen Sobeck for helpful comments.
+
+  This paper uses unit record data from the Household, Income and Labour Dynamics in Australia (HILDA) Survey, initiated and funded by the Australian Government Department of Social Services (DSS) and managed by the Melbourne Institute: Applied Economic and Social Research (Melbourne Institute). The findings and views reported in this paper are those of the authors and should not be attributed to the Australian Government, DSS, the Melbourne Institute, or the Paul Ramsay Foundation.
+
+  Data availability: the HILDA data are not public; researchers can apply for access to DSS through the National Centre for Longitudinal Data and the Australian Data Archive Dataverse. \drafting{{[}Confirm the access route and add the DOI of the HILDA release used.{]}} The Stata and R code that produces every result will be posted in a replication package. \drafting{{[}Add the repository and DOI, and decide whether to request a JHR data-availability exemption at submission.{]}} The authors are willing to help other researchers obtain the data (Lorraine Dearden, \drafting{{[}email{]}}).}
+
+\end{center}
+
+Draft for submission to the \emph{Journal of Human Resources}, 12 December 2026 .
+
+\textbf{Abstract:} Household panels rarely ask about domestic violence, but some record whether respondents were victims of physical violence. Using Australian panel data from 2001 until 2022, we exploit the fact that such reports are four times as common among women who separate from a partner, so most are likely to be partner-perpetrated. Staggered difference-in-differences estimates show that a first report of violence while partnered cuts full-time employment by \val{s01_ftemp:abs} percentage points and household disposable income by 12 percent. Mental health is intially impacted but recovers within two years, however economic losses persist for five years. Higher transfers, particularly to mothers, dampen but do not offset the loss.
+
+\textbf{JEL codes:} J12, J16, J22, I38 \drafting{{[}check choice; K42 is an alternative to I38{]}}
+
+\hypertarget{disclosure-statement}{%
+\section{Disclosure Statement}\label{disclosure-statement}}
+
+\textbf{Funding.} This paper forms part of the Anne Summers Research programme, funded by a grant awarded to Professor Anne Summers by the Paul Ramsay Foundation (Sydney, Australia).
+
+\textbf{Support, positions and relatives/partners.} Bruce Chapman: Emeritus Professor of Economics, Australian National University. Lorraine Dearden: Professor of Economics and Social Statistics, University College London. Matthew Taylor: PhD student, Australian National University.
+
+\textbf{Review of the work.} \drafting{{[}State whether the Paul Ramsay Foundation, UTS or the Department of Social Services had the right to review the paper before circulation.{]}}
+
+\textbf{Institutional review board.} The paper uses existing, de-identified survey data and involved no new data collection from human subjects. \drafting{{[}State the ethics approval or exemption that covers HILDA use at ANU and UCL.{]}}
+
+\hypertarget{i.-introduction}{%
+\section{I. Introduction}\label{i.-introduction}}
+
+Intimate partner violence (IPV) is among the most common forms of violence experienced by women. The World Health Organization's latest estimates suggest that nearly one in three women aged 15 and over have experienced physical or sexual violence by an intimate partner, or sexual violence by someone else, in their lifetime, and that 11\% experienced intimate partner violence in the past year (WHO 2025). In Australia, the 2021--22 Personal Safety Survey (PSS) finds that 27\% of women aged 18 and over have experienced violence by an intimate partner or family member since the age of 15, 17\% by a cohabiting partner, and that 1.5\% experienced intimate partner violence in the past 12 months (ABS 2023a). Beyond its direct harm, IPV is widely believed to damage women's economic lives: in a UK survey of 72 survivors of abuse, 56.1\% reported that the abuse had affected their ability to work, and over two fifths believed it had harmed their long-term employment prospects or earnings (Women's Aid 2019). \drafting{{[}Add full reference for The Domestic Abuse Report 2019: The Economics of Abuse.{]}}
+
+Quantifying these economic costs credibly is difficult. Doing so requires repeated observations on the same women before and after the onset of abuse, a credible counterfactual, and a measure of abuse that is not itself driven by changes in economic circumstances. The best recent evidence comes from Nordic and Dutch administrative registers that link police reports or criminal records to earnings histories. Adams, Huttunen, Nix and Zhang (2024) link every Finnish police report to tax records and show that women who begin cohabiting with a partner who is later reported for violence against them suffer immediate and persistent falls in employment and earnings; related work studies Norway (Bhuller, Dahl, Løken and Mogstad 2024) and the Netherlands (Bindler and Ketel 2022). Most countries, however, have no such linked data, and police-reported DV captures only a selected subset of abuse. Police records can show how the incidence of recorded abuse changes, as when Gray and Hansen (2025) find that domestic abuse recorded by London's Metropolitan Police rose during the first COVID-19 lockdown, but on their own they cannot follow victims' economic outcomes over time.
+
+This paper asks whether the same questions can be answered with a standard household panel survey that does not ask about DV directly. We use 22 waves of HILDA, a nationally representative Australian panel, which asks respondents every year whether they have been a victim of physical violence. The survey does not identify the perpetrator, so PV mixes domestic and non-domestic violence. Our design develops the approach of an earlier, largely descriptive version of this paper (Chapman and Taylor 2022): that women who separate from a partner, and who do or do not report violence, provide a natural setting in which reported physical violence is likely to be partner-perpetrated. We take this idea forward by splitting ever-partnered women into those who at some point separate from a partner and those who never do. PV is more than four times as prevalent among the former (23.8\% versus 5.6\%), and we argue that most of this excess is partner-perpetrated. Within each group, we compare the labour market and income trajectories of women who first report PV while partnered with matched women who do not, using the staggered difference-in-differences (DiD) estimator of Callaway and Sant'Anna (2021) and the doubly robust estimator of Sant'Anna and Zhao (2020).
+
+Our results are stark. For never-separated women, a first report of PV has no detectable effect on any outcome. For ever-separated women, it reduces full-time employment by \val{s01_ftemp:abs} percentage points (an 18\% fall relative to the pre-event mean), with no offsetting rise in part-time work or unemployment. Weekly hours fall by 2.3 (12\%), annual wage and salary income by \$3,349 (13\%), and equivalised household disposable income by \$5,250 (12\%). Government benefit transfers rise by \$4,328 a year (34\%), reflecting the means-tested Australian transfer system, so that each affected woman's net contribution to government falls by about \$5,000 a year. These effects appear in the first year and persist over the five years we can follow women, and the loss of earnings grows over time. The share of women not in the labour force rises by 5.9 points, although this estimate is less secure than the others because non-participation was already drifting upwards before the violence. Mental health follows a different path: it falls sharply in the year of the violence, by about a third of a standard deviation, and recovers within two years. The labour market losses therefore outlast the health shock that may have triggered them. The employment losses are concentrated among women without young children and women under 30; mothers' employment changes little, and because their government transfers rise by more, their household income falls by much less.
+
+Following Adams et al.~(2024), we also date events from the start of the partnership. In partnerships in which PV is later reported, household disposable income is about \$8,900 a year lower and mental health about 3.8 points lower from the first year of living together, with no differences before the partnership began. The harm of an abusive relationship is therefore not confined to the period around a report of violence. Because some PV in the ever-separated group is not domestic, and the never-separated results suggest non-domestic PV has little effect, our PV estimates are likely to understate the effect of DV. A Wald-type decomposition implies DV effects 17--33\% larger: −6.5 points for full-time employment and −\$7,100 for household disposable income.
+
+We make four contributions. First, we show how a widely available type of data, a household panel with a generic victimisation question, can be used to study the economic consequences of DV, opening the question up to the many countries that have such panels but lack linked police and earnings registers. Such questions are still rare in household panels (Section II.A), and adding one would be cheap. Second, we provide the first estimates for Australia that use heterogeneity-robust staggered DiD methods, and among the first anywhere to trace effects over five years after the onset of violence, with event timing defined consistently from the questionnaires. Third, we show that comparing two populations that differ in the domestic share of violence identifies the effect of DV itself: if non-domestic violence is equally common in the two groups, the DV effect equals a Wald-type ratio that requires neither knowledge of the domestic share in either group nor the assumption that non-domestic violence is harmless. A conceptual framework adapted from Adams et al.~(2024) shows why conditioning on separation raises the domestic share and predicts the pattern of effects we find. Fourth, by following women through the tax and transfer system we quantify a fiscal externality of DV: a substantial share of the private income loss is offset by higher benefit receipt, which matters for the public cost of DV and the case for prevention.
+
+\textbf{Related literature.} A large literature asks how women's economic opportunities affect violence, through bargaining and outside options (Stevenson and Wolfers 2006; Bowlus and Seitz 2006; Aizer 2010; Hidrobo et al.~2016) or through backlash against women's gains (Macmillan and Gartner 1999; Angelucci 2008; Bobonis et al.~2013; Zhang and Breunig 2023). We study the reverse direction: the effect of violence on employment, earnings and welfare receipt. Adams et al.~(2024) date events at the start of cohabitation with a partner later reported to the police for violence and find that employment is 6.7 percentage points lower in the year after cohabitation, a gap that persists for at least five years, with earnings 12\% lower; abusive men suppress the outcomes even of partners who never report violence. Bindler and Ketel (2022) estimate the labour market effects of criminal victimisation in the Netherlands, and Bhuller et al.~(2024) the consequences of police-reported DV in Norway. \drafting{{[}Add the headline Bhuller et al.~figures after verifying them.{]}} Our survey measure captures violence that is never reported to the police, and HILDA lets us study both the point of violence and, following Adams et al., the start of cohabitation. In Australia, Sobeck (2025) uses the Australian Longitudinal Study on Women's Health, which identifies emotional, physical and sexual abuse and harassment by a partner, and the same staggered DiD estimator for women born in 1989--95. Among these young women, a first report of partner abuse leaves employment unchanged but reduces hours: full-time employment falls by 2.9 percentage points in the year of the report and by 9.1 points two years later. Abuse also reduces university degree attainment, by 9.7 percentage points three years later, and is followed by a spike in suicidal ideation and self-harm. Only about one in ten of these women separates when abuse is first reported. HILDA covers women of all working ages over two decades but measures only physical violence, so the two sources are complementary; that the full-time effects in both build up over two to four years is reassuring. \drafting{{[}Confirm with Kristen the latest version, its title and any working paper number.{]}}
+
+This paper is the current version of Chapman and Taylor (2022), written early in the same research project to provide initial, largely descriptive findings. Using two-way fixed effects for 62 women who reported violence around a separation in HILDA waves 6--19, they found that, relative to other separating women, equivalised wage and salary income fell by about \$7,200 more for mothers and \$12,700 more for childless women. Here we rebuild the sample and variables from the source files, use waves 1--22, broaden the treated group to all ever-separated women who report violence while partnered (352 rather than 62), add a never-separated comparison group to separate domestic from non-domestic violence, and replace two-way fixed effects with estimators that are robust to staggered timing. Both versions were produced as part of the Anne Summers Research project that led to Summers, Shortridge and Sobeck (2025).
+
+Section II describes the data, Section III the conceptual framework and Section IV the empirical strategy. Section V presents the results, Section VI robustness and heterogeneity, and Section VII the implied effects of DV. Section VIII concludes.
+
+\hypertarget{ii.-data}{%
+\section{II. Data}\label{ii.-data}}
+
+\hypertarget{a.-the-hilda-survey}{%
+\subsection{A. The HILDA Survey}\label{a.-the-hilda-survey}}
+
+HILDA is a nationally representative household panel that has followed members of Australian households annually since 2001. We use all 22 waves available to us (2001--2022). The violence question is asked from wave 2, so the first report of violence can come in 2002, but wave 1 contributes pre-violence outcomes and covariates. All household members aged 15 and over are interviewed, and each is given a self-completion questionnaire, which contains the violence question. \drafting{{[}Final estimates will use waves 1--25 with the matching HILDA tax and benefit model; add the data citation.{]}}
+
+A question of this kind is unusual among household panels. Understanding Society asks whether respondents have been physically attacked in the past year, but within a rotating module on harassment that until wave 9 was asked only of the ethnic minority boost and comparison samples, and of all adults only from wave 11 (2019--21); like HILDA's question, it does not identify the perpetrator (Blom and Gash 2023). \drafting{{[}Verify the wave list.{]}} The German Socio-Economic Panel asks about worry over crime but, to our knowledge, has no recurring victimisation question. \drafting{{[}Check against the SOEP questionnaires.{]}} The UK Millennium Cohort Study asks parents with a resident partner whether that partner has ever used force on them (Tabor 2025), and has been used to study children's health (Jofre-Bonet, Rossello-Roig and Serra-Sastre 2024), but it covers only the parents of one birth cohort. Linked administrative data are the main alternative. In Australia, victim-survivors can be identified in health records, police data and payments such as the domestic violence crisis payment, and the Person Level Integrated Data Asset links some of these to earnings, education and employment; but coverage of perpetrators and of violence that never reaches a service is limited, and the largest identified samples are currently in health data, where only health outcomes can be studied (Saxby, Shortridge and Sobeck forthcoming). A survey item that reaches violence never reported to any agency is therefore a useful complement.
+
+\hypertarget{b.-measuring-violence}{%
+\subsection{B. Measuring violence}\label{b.-measuring-violence}}
+
+HILDA has no questions on domestic violence. However, its self-completion questionnaire asks every year whether, in the past 12 months, the respondent has been a ``victim of physical violence (e.g., assault)'', as one of a list of major life events. Self-completion reduces interviewer effects and encourages disclosure, but a single question on physical attack captures the more serious end of violence, so our measure probably understates its incidence (Blom and Gash 2023). The question does not identify the perpetrator, and it covers only physical violence: emotional abuse and coercive control, which often accompany or precede it, are not measured (Skafida, Feder and Barter 2023; Sobeck 2024). Our estimates therefore refer to the most severe and visible form of abuse.
+
+Respondents who report violence also mark the quarter or quarters of the past year in which it occurred. Together with the month the couple stopped living together, this lets us place violence relative to separation; Online Appendix Table OA2 sets out the definitions, reference periods and dating rules. Violence clusters around separation. Of the 352 ever-separated women whose first report comes while partnered, 53\% still live with the partner at that interview. Where the order can be established, violence more often follows separation than precedes it, consistent with the well-documented risk of post-separation abuse and with the peak in reports in the wave of separation found by Chapman and Taylor (2022). \drafting{{[}Counts to confirm after the final run.{]}}
+
+Our event is the first wave in which a woman reports PV while partnered. A woman is partnered in a wave if she has a co-resident partner at that interview or had one at the previous interview, so violence reported in the year a partnership ends is included. Women with a female partner are excluded.
+
+\hypertarget{c.-sample}{%
+\subsection{C. Sample}\label{c.-sample}}
+
+Our sample consists of women aged 15 to 65 who are observed living with a partner in at least one wave. The lower bound reflects the age at which the violence question is asked; the upper bound restricts attention to women of working age. We then split this sample into two mutually exclusive groups that we observe over up to 22 years: \emph{ever-separated} women, who separate from a partner in at least one wave, and \emph{never-separated} women, who do not. Separation is identified from the household roster: a woman separates in a wave if she had a co-resident partner at the previous interview and either has none or has a different partner at the current one (widowhood is excluded). A woman is classed as ever-separated if this occurs in any wave, whether before or after her first report of PV. \drafting{{[}Code check: this matches the July 2024 do-file. Because the split uses the whole panel, it conditions on a possibly post-treatment event; see Section IV.C.{]}} Our treatment is the first wave in which a woman reports PV while partnered. Of ever-separated women, 15.0\% report PV while partnered at some point, against 3.5\% of never-separated women. After restricting treated women to the event window (up to five years before and four years after first PV), the estimation sample contains 345 treated and 1,958 never-treated ever-separated women, and 268 treated and 7,365 never-treated never-separated women. Appendix Table A1 shows how this sample is reached. \drafting{{[}Fill A1 from table\_samplecounts.xlsx.{]}} We also check whether reporting PV predicts leaving the survey; differential attrition of women who experience violence would bias the post-event estimates. Women who report PV are more likely to leave the survey in the following wave. Reporting PV raises the probability of leaving by \drafting{{[}x{]}} percentage points among ever-separated women and \drafting{{[}y{]}} points among never-separated women (average marginal effects from a logit, with a linear probability model as a check). Because the rise is similar in the two groups, it largely cancels in the comparison between them, but post-event estimates within each group rest on women who remain in the panel. \drafting{{[}Fill from attrition.rtf in the final run; the earlier logit coefficients were 0.46 and 0.44, both p ≈ 0.02.{]}}
+
+Table 1 shows the number of waves in which women in each group report PV. \drafting{{[}The figures in Table 1 and this paragraph are from the July 2024 note; replace them with table1\_pv\_waves.xlsx from 6.paper\_tables.do, which uses the 15--65 sample.{]}} Of the 9,845 ever-partnered women, 2,212 (22.5\%) ever separate. Among them, 23.8\% report PV in at least one wave, compared with 5.6\% of never-separated women; the difference is highly significant (\emph{p} \textless{} 0.001). Ever-separated women are also far more likely to report PV repeatedly: 10.9\% report it in two or more waves, against 1.4\% of never-separated women. \drafting{{[}Check: the 23.8\% includes PV at any time, not only while partnered; give the share whose first PV occurs while partnered, which is the treatment used in estimation.{]}}
+
+\textbf{Table 1.} Number of waves in which an ever-partnered woman reports physical violence, by separation status
+
+{\small\setlength{\tabcolsep}{4pt}\setlength{\ycolw}{0.150\linewidth}
+\begin{longtable}[]{@{}LYYYY@{}}
+\toprule\noalign{}
+& Ever separated & Never separated & Total & Test \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+N & 2,212 (22.5\%) & 7,633 (77.5\%) & 9,845 (100.0\%) & \\
+Waves with PV reported: & & & & \\
+0 & 1,685 (76.2\%) & 7,204 (94.4\%) & 8,889 (90.3\%) & p \textless{} 0.001 \\
+1 & 290 (13.1\%) & 319 (4.2\%) & 609 (6.2\%) & \\
+2 & 118 (5.3\%) & 66 (0.9\%) & 184 (1.9\%) & \\
+3 & 54 (2.4\%) & 26 (0.3\%) & 80 (0.8\%) & \\
+4 & 23 (1.0\%) & 10 (0.1\%) & 33 (0.3\%) & \\
+5 & 17 (0.8\%) & 2 (0.0\%) & 19 (0.2\%) & \\
+6 & 12 (0.5\%) & 4 (0.1\%) & 16 (0.2\%) & \\
+7 & 6 (0.3\%) & 1 (0.0\%) & 7 (0.1\%) & \\
+8 & 2 (0.1\%) & 1 (0.0\%) & 3 (0.0\%) & \\
+9 & 5 (0.2\%) & 0 (0.0\%) & 5 (0.1\%) & \\
+\end{longtable}
+}
+
+Notes: HILDA waves 1--22. Sample: women aged 15--65 observed with a partner in at least one wave. Column percentages in parentheses. The test is of equality across groups in the probability of never reporting PV. Percentages are weighted with the HILDA self-completion cross-section weights and the test is design-based. \drafting{{[}The figures shown are unweighted; replace them with the weighted table1\_pv\_waves.xlsx from the final run.{]}}
+
+\hypertarget{d.-outcomes}{%
+\subsection{D. Outcomes}\label{d.-outcomes}}
+
+We study two sets of outcomes. The labour market outcomes are indicators for full-time employment, part-time employment, any employment, unemployment and non-participation, together with usual weekly hours of work (set to zero for those not employed) and hours among the employed. The income outcomes, all in 2022 Australian dollars, are annual income from wages and salaries, the real hourly wage of the employed, household gross and disposable income equivalised by household size, and government benefit transfers. Taxes and family benefits are calculated with the HILDA tax and benefit model for Release 22 (Hahn, Macalalad and Wilkins 2023), distributed through the HILDA Program Library and described in Wilkins (2014). Income, transfer and tax amounts refer to the financial year (July to June) before the interview; Online Appendix Table OA2 gives the reference period of every outcome. \drafting{{[}Give the equivalence scale and define `family adjusted taxable income', including whether it covers the partner's income.{]}}
+
+We also study health and wellbeing, which are both outcomes of interest in their own right and a channel through which violence may affect work: the SF-36 mental health score and an indicator of poor mental health (MHI-5 ≤ 52), SF-36 general health and vitality, and life satisfaction. As mechanisms we use housing tenure (renting), receipt of Parenting Payment and child support, and income tax paid, which with transfers gives each woman's net contribution to government. \drafting{{[}Health measures are merged in by 0b.add\_health\_vars.do; confirm variable names for your HILDA release.{]}}
+
+Table 2 describes treated women in the year before they first report PV, and never-treated women over all the years in which they are observed. Within the ever-separated group, treated women are younger than controls (31.5 versus 37.5 years), more likely to have children under 15 (39\% versus 29\%) and less likely to have completed Year 12. Before PV they are already less likely to work full-time (33\% versus 41\%), earn less, receive more in transfers and report worse mental health (SF-36 score 61.0 versus 69.8). Treated never-separated women are closer to their controls in employment and income, but they too have worse mental health before PV. These differences in levels are what the DiD design allows for; the identifying assumption concerns trends, which we examine in Section IV.C and with the event-study estimates. The reweighting used for the never-separated group (Section VI.A) brings its treated women into line with treated ever-separated women in age, children, full-time work and non-participation. \drafting{{[}Add standard deviations and the reweighted column from table2\_descriptives.xlsx.{]}}
+
+\textbf{Table 2.} Characteristics of treated women before first PV and of never-treated women, by separation status
+
+{\small\setlength{\tabcolsep}{4pt}\setlength{\ycolw}{0.150\linewidth}
+\begin{longtable}[]{@{}LYYYY@{}}
+\toprule\noalign{}
+& Ever separated: treated & Ever separated: control & Never separated: treated & Never separated: control \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Age (years) & 31.5 & 37.5 & 37.8 & 41.3 \\
+Left school before Year 12 & 0.333 & 0.271 & 0.295 & 0.244 \\
+Dependent child aged 0--14 & 0.386 & 0.292 & 0.246 & 0.267 \\
+Employed full-time & 0.328 & 0.414 & 0.407 & 0.377 \\
+Employed part-time & 0.229 & 0.276 & 0.224 & 0.304 \\
+Unemployed & 0.078 & 0.049 & 0.060 & 0.023 \\
+Not in the labour force & 0.359 & 0.242 & 0.291 & 0.251 \\
+Usual weekly hours (incl.~zeros) & 17.8 & 22.6 & 21.5 & 21.4 \\
+Wage and salary income (\$) & 25,131 & 39,163 & 35,784 & 39,530 \\
+Equivalised household disposable income (\$) & 45,757 & 55,058 & 57,777 & 65,630 \\
+Government transfers (\$) & 10,066 & 7,932 & 6,388 & 3,475 \\
+SF-36 mental health (0--100) & 61.0 & 69.8 & 63.6 & 74.1 \\
+Women & 345 & 1,958 & 268 & 7,365 \\
+Person-years & 345 & 28,185 & 268 & 82,228 \\
+\end{longtable}
+}
+
+Notes: HILDA waves 1--22, women aged 15--65. Treated women are measured in the last wave before their first report of PV while partnered; never-treated women are averaged over all their person-years. Amounts in 2022 Australian dollars. Means weighted with the HILDA self-completion cross-section weights. \drafting{{[}The figures shown are unweighted; replace them with the weighted table2\_descriptives.xlsx from the final run.{]}}
+
+\hypertarget{iii.-conceptual-framework}{%
+\section{III. Conceptual Framework}\label{iii.-conceptual-framework}}
+
+This section sets out a stylised model to fix ideas. It has three aims: to show why women who separate are a population in which reported physical violence is disproportionately domestic; to derive predictions about the size, form, timing and persistence of the labour market response; and to explain why the response differs across women and between the economic and health outcomes. It builds on the dynamic model of Adams et al.~(2024). In their model there are two types of men, abusive and non-abusive; women do not observe the type at the start of cohabitation and learn it from behaviour. In each period an abusive man chooses between no abuse, physical violence and coercive control. Both forms of abuse raise the woman's disutility of work. Physical violence fully reveals his type, whereas coercive control only weakly raises her belief that he is abusive, so abusive men have a dynamic incentive to use coercive control early in a relationship: it conceals their type while lowering the woman's labour supply, and with it her outside option and her incentive to leave. We keep this structure and add four features needed for our setting: violence from outside the partnership, which the econometrician cannot distinguish from domestic violence; a health shock from violence that fades over time, which lets us distinguish the health and labour market responses; the separation decision, which we observe; and the Australian tax and transfer system, including the cost of childcare, which shapes the outside option after separation.
+
+\hypertarget{a.-set-up}{%
+\subsection{A. Set-up}\label{a.-set-up}}
+
+A woman lives with a partner whose type θ is either abusive (θ = A) or not (θ = N). She does not observe θ; her prior that the partner is abusive is π. In each period she may experience physical violence from two sources. An abusive partner chooses physical violence with probability λ in a given period (and otherwise coercive control or no abuse, as in Adams et al.); a non-abusive partner is not violent. Independently of her partner, she is the victim of non-domestic violence (from a stranger, acquaintance or other family member) with probability \emph{q}, which does not depend on her partnership status. The econometrician observes only whether violence occurred, not its source.
+
+While partnered, household income is \emph{y} = \emph{w h} + \emph{y}ₚ, where \emph{w} is her wage, \emph{h} ∈ \{0, \emph{h}ᴾ, \emph{h}ᶠ\} is non-work, part-time or full-time work, and \emph{y}ₚ is her partner's income. Each hour of work by a mother of \emph{k} young children incurs childcare costs \emph{c}(\emph{k}), with \emph{c}(0) = 0. An abusive partner imposes a utility cost \emph{d} in every period of the relationship, whether or not he is physically violent in that period, and through coercive control raises her disutility of work by μ while they live together: following Adams et al.~(2024), he has an incentive to suppress her earnings because doing so lowers her outside option and so her probability of leaving. If she separates, she pays a one-off cost κ (moving, legal costs, loss of shared assets), loses the partner's income \emph{y}ₚ, and receives \emph{y} = \emph{w h} + \emph{B}(\emph{w h}, \emph{k}), where \emph{B} is a means-tested benefit that rises with the number of children \emph{k} and is withdrawn at rate τ as earnings rise.
+
+Violence of either kind causes a health shock. In the period of violence her mental health falls and her disutility of work rises by φ; in the absence of further violence the shock decays geometrically, \(\varphi_{t+j}=\rho^{j}\varphi\) with 0 ≤ ρ \textless{} 1, so her health recovers. Her wage grows with experience and depreciates when she is out of work: \emph{w}ₜ₊₁ = \emph{w}ₜ (1 + γ · 1\{\emph{h}ₜ \textgreater{} 0\} − δ · 1\{\emph{h}ₜ = 0\}). Younger women have accumulated less experience and so have lower wages and a longer horizon over which depreciation compounds.
+
+Each period she updates her belief about θ using Bayes' rule, chooses hours, and decides whether to stay or leave. She leaves when the value of leaving, which depends on her wage, the benefit schedule, childcare costs and κ, exceeds the expected value of staying, which falls with her posterior belief that the partner is abusive.
+
+\hypertarget{b.-predictions}{%
+\subsection{B. Predictions}\label{b.-predictions}}
+
+\textbf{Prediction 1 (separation raises the domestic share of violence).} Let σ\textsubscript{D} and σ\textsubscript{ND} be the probabilities that a woman separates after domestic and after non-domestic violence. Violence by a partner raises her posterior that he is abusive and also directly lowers the value of staying, so σ\textsubscript{D} \textgreater{} σ\textsubscript{ND}. By Bayes' rule, the share of reported violence that is domestic among women who separate,
+
+\[s_s=\frac{\pi\lambda\sigma_D}{\pi\lambda\sigma_D+q\,\sigma_{ND}} \qquad (1)\]
+
+exceeds the corresponding share among women who do not, \emph{s}ₙ = πλ(1 − σ\textsubscript{D}) / {[}πλ(1 − σ\textsubscript{D}) + \emph{q}(1 − σ\textsubscript{ND}){]}. This is the formal basis for our design. The model also implies \emph{s}ₙ \textgreater{} 0 whenever some abused women do not leave, for example because their outside option is poor, so we should not assume that violence among never-separated women is entirely non-domestic. Sobeck (2025) finds that only about one in ten young women separates when partner abuse is first reported, which suggests that this case is common. The decomposition in Section IV.D does not require that assumption.
+
+\textbf{Prediction 2 (domestic violence has larger effects than non-domestic violence).} Non-domestic violence affects labour supply only through the transitory health shock φ. Domestic violence acts through three further channels: the abuser's restriction of her work while the relationship lasts, the loss of partner income and the costs of separation, and, after separation, the incentives created by the benefit system. Hence β\textsubscript{DV} \textgreater{} β\textsubscript{ND}, and β\textsubscript{ND} is small and short-lived.
+
+\textbf{Prediction 3 (exit from the labour force rather than part-time work).} After separation, the benefit withdrawal rate τ combines with income tax and childcare costs \emph{c}(\emph{k}) to create high effective marginal tax rates on part-time work, especially for mothers with low wages. Women at the margin therefore move to \emph{h} = 0 rather than to part-time hours, and benefit receipt rises. \drafting{{[}Cite Australian evidence on effective marginal tax rates for single parents.{]}}
+
+\textbf{Prediction 4 (a transitory health shock with persistent economic losses).} Because the health shock decays at rate ρ, mental health falls sharply in the period of violence and then recovers. Labour supply need not recover with it. A woman who stops working while her health is poor loses experience, and her wage depreciates by δ in each period out of work, so the value of returning falls. Employment effects therefore outlast the health shock, and earnings losses grow, because each additional year out of work lowers the wage on return. The model predicts a particular sequence: a fall in mental health that coincides with the fall in employment and then fades, followed by persistent employment losses and growing earnings losses. Health is then a trigger for the labour market response, but not the reason it lasts.
+
+\textbf{Prediction 5 (larger effects for younger and less educated women; ambiguous for mothers).} Women for whom the participation decision is closest to the margin respond most. Younger and less educated women have lower wages, so benefits replace a larger share of their earnings, and depreciation compounds over a longer horizon; both groups should show larger falls in full-time work and larger rises in non-participation. For mothers of young children the model points both ways. Childcare costs and, after separation, high effective marginal tax rates on part-time work (Prediction 3) push them towards leaving work. But fewer mothers of young children work full-time before the violence, so fewer are at the full-time margin, and those who do may be more strongly attached to work. In addition, Parenting Payment and child support replace a larger share of a mother's lost household income, so less of the loss has to be met by her own labour supply response, whereas women without dependent children receive little income support after separation. Adams et al.~(2024) also show that economic suppression can be non-monotonic in the outside option, because an abuser has the strongest incentive to suppress the earnings of women for whom leaving is a real threat; women with intermediate attachment to work may therefore also be affected most. \drafting{{[}Check: full-time rate in the year before PV for treated mothers versus treated women without a child 0--14; could add to Table 2.{]}}
+
+\textbf{Prediction 6 (household income falls mainly through separation, and transfers replace part of the loss).} When she leaves, she loses the partner's income \emph{y}ₚ, and means-tested benefits \emph{B} replace part of it. Family income should therefore fall by much more than her own earnings, the fall in disposable income should be smaller than the fall in gross income, and receipt of single-parent payments and child support should rise. The difference between the gross and disposable income losses is borne by the government.
+
+\textbf{Prediction 7 (harm throughout the relationship).} An abusive partner imposes the cost \emph{d} and the suppression μ in every period of the relationship, not only when he is physically violent. Women in partnerships that will later become physically violent should therefore have worse mental health and lower income from the start of the partnership. Estimates dated from the first report of PV capture the spike around the violence, measured against a pre-period that is itself already affected, and so understate the cost of the relationship. Dating events from the start of the partnership (Section IV.E) should show larger and more persistent effects, especially on health.
+
+\hypertarget{iv.-empirical-strategy}{%
+\section{IV. Empirical Strategy}\label{iv.-empirical-strategy}}
+
+\hypertarget{a.-from-physical-violence-to-domestic-violence}{%
+\subsection{A. From physical violence to domestic violence}\label{a.-from-physical-violence-to-domestic-violence}}
+
+Our parameter of interest is the effect of DV on women's economic outcomes. We observe PV, which mixes domestic and non-domestic violence. Our strategy is to estimate the effect of PV separately in two populations that differ sharply in the share of PV that is likely to be domestic. The idea builds on the evidence that many women leave abusive relationships, and on the comparison of separated women who do and do not report violence in the earlier version of this paper (Chapman and Taylor 2022), which found that reports of physical violence in the wave of separation are two to three times as high as one or two waves before or after. External evidence points the same way. In the 2021--22 Personal Safety Survey, 63\% of women's most recent physical assaults by a man in the previous ten years were by an intimate partner, 50\% by a current or former cohabiting partner, and men commit about three-quarters of the physical violence women experience in a year (ABS 2023b). People who are separated or divorced face higher risks of physical attack than those who are married or cohabiting (Blom and Gash 2023), and separated women face elevated risks of intimate partner violence (Rezey 2020). Within each population we compare women who first report PV while partnered with those who never do. If the rate of non-domestic PV is similar across the two groups, the large excess of PV among ever-separated women is attributable to partners, and estimates for that group are informative about the effect of DV. Since PV among never-separated women is predominantly non-domestic, the effect there is informative about the effect of non-domestic violence. Section IV.D makes this logic explicit.
+
+\hypertarget{b.-estimation-and-timing}{%
+\subsection{B. Estimation and Timing}\label{b.-estimation-and-timing}}
+
+Because first reports of PV occur in different years, we use the staggered DiD estimator of Callaway and Sant'Anna (2021), which avoids the biases of two-way fixed effects when effects vary across cohorts and over time (Roth et al.~2023). For each cohort of women first reporting PV while partnered in year \emph{g} (2003 to 2021) and each later year \emph{t}, it estimates a group-time effect, ATT(\emph{g}, \emph{t}), by comparing the change in outcomes between \emph{g} − 1 and \emph{t} for that cohort with the change for comparison women in the same population who never report PV while partnered; not-yet-treated women are an alternative comparison group. Covariates measured before the event (age and its square, state, having left school at Year 11 or below, and having a child aged 0--14) enter through the doubly robust estimator of Sant'Anna and Zhao (2020). We aggregate the group-time effects into event-time effects θ(\emph{e}) for \emph{e} = −5, \ldots, 4 and into a single average over \emph{e} = 0, \ldots, 4, weighted by cohort size, which we call the five-year average effect. Every estimate uses a universal base period, \emph{e} = −1, so that pre- and post-event coefficients are measured against the same year; this leaves the post-event effects unchanged. Standard errors are clustered by woman. As a complement, we report the imputation estimator of Borusyak, Jaravel and Spiess (2024), which is more efficient when, as here, treated samples are small. \drafting{{[}Final run: all estimates now use long2; figures to be replaced by es\_long2\_*.svg.{]}}
+
+\textbf{Timing.} Event time \emph{e} = 0 is the first interview at which a woman reports PV, so the violence occurred in the 12 months before that interview. Outcomes measured at the interview, namely employment status, hours and current benefit receipt, and mental health, which refers to the past four weeks, are therefore measured after the violence. Income, transfers and taxes refer to the previous financial year. Because most interviews take place between August and December, at \emph{e} = 0 these largely overlap the 12 months covered by the violence question and so partly pre-date the violence; the \emph{e} = 0 estimate understates the immediate effect, and part of the apparent growth in income losses is mechanical. The base year is unaffected: the financial year measured at \emph{e} = −1 ends before the violence window begins. For these outcomes we therefore also report the average over \emph{e} = 1, \ldots, 4, which is measured entirely after the violence. \drafting{{[}Add the {[}e1-4{]} rows from the final run.{]}}
+
+\hypertarget{c.-identifying-assumptions}{%
+\subsection{C. Identifying assumptions}\label{c.-identifying-assumptions}}
+
+Identification rests on three assumptions. (i) \emph{Conditional parallel trends}: in the absence of PV, the outcomes of treated women would have evolved in the same way as those of comparison women with the same pre-event characteristics. (ii) \emph{No anticipation}: outcomes before the event are not affected by the forthcoming violence. (iii) \emph{Irreversibility}: once treated, a woman is treated in all later periods. Pre-event coefficients θ(\emph{e}) for \emph{e} \textless{} 0 provide a partial check on (i) and (ii). For every outcome and specification we report a joint test that all pre-PV effects are zero. Because pre-trend tests have limited power (Roth et al.~2023), we also report the sensitivity analysis of Rambachan and Roth (2023): allowing post-PV violations of parallel trends up to \(\bar{M}\) times the largest pre-PV violation, we find the `breakdown' value of \(\bar{M}\) at which the average post-PV effect is no longer significantly different from zero.
+
+The design speaks directly to two features of abusive relationships. First, physical violence is often preceded by coercive control or economic abuse, which may already depress labour supply before violence is reported. If so, our estimates are conservative, because the baseline is itself affected. We gauge how much this matters by measuring effects relative to two years before PV and, following Adams et al.~(2024), by dating events from the start of the partnership (Section IV.E). Second, for many women violence and separation are part of the same episode, and treated women often separate soon after the violence. The ever-separated estimates therefore capture the full economic consequences of violence, including those that run through the end of the relationship, which is the relevant quantity for policies that support women who leave. We also show how much of the effect runs through separation, by estimating effects separately for women who separate within three years after PV and for those who had separated before it, by restricting the sample to years after each woman's first separation, and by pooling all partnered women (Section VI.A).
+
+\hypertarget{d.-separating-the-effect-of-domestic-violence-from-non-domestic-violence}{%
+\subsection{D. Separating the effect of domestic violence from non-domestic violence}\label{d.-separating-the-effect-of-domestic-violence-from-non-domestic-violence}}
+
+The two DiD estimates are effects of PV in two populations. Comparing them is related to a triple difference, but it is not a standard one. In a conventional triple-difference design, one group cannot be treated, and the estimand is the effect in the other group net of common shocks. Recent work extends this to staggered adoption with covariates (Strezhnev 2023; Ortiz-Villavicencio and Sant'Anna 2025), and shows that simply differencing two covariate-adjusted DiD estimates is generally invalid when covariates are distributed differently across groups. The staggered triple-difference estimator of Ortiz-Villavicencio and Sant'Anna (2025) cannot be estimated on our data, because with few treated women per cohort some of the group-time comparisons it requires have no comparison observations. More fundamentally, in our setting both groups can be treated. What differs is the \emph{composition} of the treatment: the share of PV that is domestic. The design is therefore closer to a fuzzy DiD (de Chaisemartin and D'Haultfœuille 2018) than to a triple difference, and it identifies a different, and for our purposes more useful, parameter.
+
+Let \emph{p}ₖ be the share of women in group \emph{k} ∈ \{\emph{s}, \emph{n}\} (ever- and never-separated) who report PV while partnered, and \emph{s}ₖ the share of that PV which is domestic. If treatment effects are the same in the two groups, the PV effect in each group is a mixture,
+
+\[\beta_k=s_k\,\beta_{DV}+(1-s_k)\,\beta_{ND},\qquad k\in\{s,n\} \qquad (2)\]
+
+Two equations in two unknowns would identify β\textsubscript{DV} and β\textsubscript{ND} if \emph{s}ₛ and \emph{s}ₙ were known; they are not. But suppose, as in the model, that non-domestic violence occurs at the same rate \emph{q} in both groups, so that \emph{s}ₖ = 1 − \emph{q}/\emph{p}ₖ. Multiplying Equation 2 by \emph{p}ₖ gives \(p_k\beta_k=\) \((p_k-q)\beta_{DV}+q\beta_{ND}\), and differencing across groups eliminates the unknown \(q\beta_{ND}\) term:
+
+\[\beta_{DV}=\frac{p_s\,\beta_s-p_n\,\beta_n}{p_s-p_n} \qquad (3)\]
+
+Equation 3 is a Wald-type ratio: the difference between the groups in the effect of PV per woman, divided by the difference in the incidence of PV. It identifies the effect of DV without knowing the domestic share in either group and without assuming that non-domestic violence has no effect. Only β\textsubscript{ND} depends on \emph{q} (or equivalently \emph{s}ₙ), and we report it over a range of values. The assumptions are (i) equal rates of non-domestic violence in the two groups, which can be checked against the Personal Safety Survey, and (ii) equal effects of DV, and of non-domestic violence, in the two groups. To make (ii) more plausible, we also estimate β\textsubscript{n} after reweighting never-separated treated women to match the pre-violence characteristics, including labour market attachment, of ever-separated treated women, using weights \emph{\(\hat{p}\)}(\emph{X})/(1 − \emph{\(\hat{p}\)}(\emph{X})) from a model of group membership among treated women. Since the two groups contain different women, β\textsubscript{s} and β\textsubscript{n} are independent, and the standard error of Equation 3 follows directly.
+
+\hypertarget{e.-a-cohabitation-dated-design}{%
+\subsection{E. A cohabitation-dated design}\label{e.-a-cohabitation-dated-design}}
+
+Following Adams et al.~(2024), we also date the event at the start of a partnership rather than at the first report of violence. For each woman we identify the first observed start of co-residence with a partner (a partner present at an interview when there was none, or a different one, at the previous consecutive interview), requiring at least one earlier observation of the woman. A partnership is classified as abusive if the woman reports PV at a later interview while living with that partner, or at the interview at which the partnership ends; women who report PV before the partnership starts are excluded. The comparison group is women who start a partnership in which no PV is reported. We estimate
+
+\[Y_{it}=\sum_{e\neq -1}\delta_e\,\mathbf{1}\{t-c_i=e\}\cdot \mathit{Abusive}_i+\alpha_i+\gamma_{c,e}+\varepsilon_{it} \qquad (4)\]
+
+where \emph{c}ᵢ is the year the partnership starts, α\textsubscript{i} are individual fixed effects, and γ\textsubscript{c,e} are cohort-by-event-time fixed effects, so that δ\textsubscript{e} compares abusive and non-abusive partnerships that began in the same year at the same event time. This mirrors Adams et al.'s match-by-event-time fixed effects. Control women are weighted to match abusive-partnership women on age, education, children, full-time work and employment in the year before cohabitation, and on the period in which cohabitation began. As in their paper, abusive status is defined by later events, so the estimates capture the full economic shadow of an abusive partnership, including any suppression before violence. Because PV in HILDA is not perpetrator-identified, some `abusive' partnerships will involve only non-domestic violence, which biases these estimates towards zero. We cannot reproduce two further parts of Adams et al.'s analysis. HILDA is unlikely to have enough women with both abusive and non-abusive partnerships for their within-woman comparison across relationships. Nor can we follow perpetrators across relationships. Adams et al.~show that men previously reported for violence are associated with worse economic outcomes for their later partners, even when no violence against those partners is ever reported. HILDA does in principle follow a partner who leaves the household, but about half of departing partners drop out of the survey, so their later partnerships are observed for a small and selected subset. \drafting{{[}Check the drop-out rate of departing partners against HILDA documentation or our data.{]}} The event-time indicators are interacted with abusive status and the indicator for \emph{e} = −1 is omitted, so each δ\textsubscript{e} is measured relative to the year before the partnership began. The sample contains 126 abusive and 2,277 comparison partnerships. We report three versions: the main weighted estimates, estimates that also count PV reported in the year the partnership starts, and unweighted estimates.
+
+\hypertarget{v.-results}{%
+\section{V. Results}\label{v.-results}}
+
+\hypertarget{a.-employment-participation-and-hours}{%
+\subsection{A. Employment, participation and hours}\label{a.-employment-participation-and-hours}}
+
+Table 3 reports five-year average effects on labour market status. For ever-separated women, a first report of PV while partnered reduces the probability of full-time employment by \val{s01_ftemp:abs} percentage points (SE \val{s01_ftemp:se}). Relative to a pre-event full-time employment rate of 30.5\%, this is an 18\% decline. The fall in full-time work is not offset by part-time work or unemployment, neither of which changes significantly. Instead, the share of women not in the labour force rises by 5.6 points (SE 2.6), a 16\% increase on a pre-event base of 34.8\%. The overall employment effect is −5.0 points (SE 2.7). Weekly hours, including zeros for those not in work, fall by 2.1 (SE 0.85), or 12\%. Among women who remain employed, hours fall by a similar 2.6 a week, though this is not quite significant. For never-separated women, none of the estimates is significant and all are small. The last column shows that the differences between the groups are imprecise for the labour market outcomes: the never-separated estimates cannot rule out effects of the size found for ever-separated women. \drafting{{[}Never-separated hours, part-time and unemployment estimates and SEs here are from the Wald step (STEP 10) of the December run; confirm against sepchecks\_results.xlsx.{]}}
+
+\textbf{Table 3.} Effect of physical violence on labour market status, by separation status (five-year average)
+
+{\small\setlength{\tabcolsep}{4pt}\setlength{\ycolw}{0.208\linewidth}
+\begin{longtable}[]{@{}LYYY@{}}
+\toprule\noalign{}
+Outcome & Ever separated & Never separated & Difference \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Employed full-time & \val{s01_ftemp} & \val{s02_ftemp} & \val{diff_ftemp} \\
+Employed part-time & \val{s01_ptemp} & \val{s02_ptemp} & \val{diff_ptemp} \\
+Employed & \val{s01_emp} & \val{s02_emp} & \val{diff_emp} \\
+Unemployed & \val{s01_unemp} & \val{s02_unemp} & \val{diff_unemp} \\
+Not in the labour force & \val{s01_nilf} & \val{s02_nilf} & \val{diff_nilf} \\
+Weekly hours (all, zeros included) & \val{s01_hrs} & \val{s02_hrs} & \val{diff_hrs} \\
+Weekly hours (employed only) & \val{s01_hours} & \val{s02_hours} & \val{diff_hours} \\
+Pre-event mean, full-time / NILF / hours (ever separated) & 30.5 / 34.8 / 17.7 & \drafting{{[}add{]}} & \\
+Treated / comparison women & 345 / 1,958 & 268 / 7,365 & \\
+\end{longtable}
+}
+
+Notes: Callaway--Sant'Anna doubly robust estimates, never-treated women in the same group as controls; simple aggregate of post-event group-time effects over e = 0,\ldots,4. Status outcomes in percentage points. Standard errors, clustered by woman, in parentheses. The difference column treats the two estimates as independent: every woman belongs to exactly one group. Because two women in the same household can fall in different groups, we also check standard errors clustered by household. \drafting{{[}Final version: report the household-clustered check from the waves 1--25 run, including the number of households with women in both groups.{]}} * p \textless{} 0.10, ** p \textless{} 0.05, *** p \textless{} 0.01.
+
+Figure 1, and Online Appendix Figures OA1 and OA3 for non-participation and hours, show the event-study estimates, with every coefficient measured relative to the year before PV (a universal base period). For ever-separated women, the pre-event coefficients for full-time employment are small and insignificant (−3.4, +1.3, −1.8 and −1.3 points at e = −5 to −2; average −1.3; joint test of the four leads p = 0.71). The effects emerge at the time of the event and do not fade: full-time employment is lower in every post-event year (−4.9, −2.6, −5.5, −8.5 and −8.6 points at e = 0 to 4; average −6.0, p = 0.011), and the effects at e = 3 and 4 are larger than at e = 0. Hours follow the same pattern (post-event average −2.3, p = 0.008; leads jointly p = 0.65). Non-participation rises at once (+7.5 and +8.2 points at e = 0 and 1, then about +4; average +5.7, p = 0.031), but its pre-event coefficients (+0.8, −7.0, −5.1, −1.8; leads jointly p = 0.16) show an upward drift of roughly two points a year before the violence, and the placebo test in Section VI.A gives a marginally significant effect (+4.6, p = 0.07). We therefore regard the rise in non-participation as an immediate response whose size is less certain than the fall in full-time work. For never-separated women, the post-event coefficients are close to zero and insignificant. \drafting{{[}Replace Figures 1--4 and OA1--OA4 with the universal-base versions from the December run (es\_long2\_*.svg).{]}} We test parallel trends with a joint Wald test that the four event-study leads (e = −5 to −2, each relative to e = −1) are zero. With 19 cohorts and few treated women in each, a test of every pre-event group-time effect separately would have over 70 degrees of freedom and be dominated by noise in small cells; the four-lead test aggregates across cohorts first. For ever-separated women it does not reject for any outcome: p = 0.71 for full-time employment, 0.16 for non-participation, 0.65 for hours, 0.81 for wages, 0.92 for household disposable income, 0.36 for transfers and 0.52 for mental health (Online Appendix OA.B).
+
+\textbf{Figure 1.} Effect of physical violence on full-time employment, by separation status
+
+\includegraphics[width=6.2in,height=3.72in]{media/image1.png}
+
+Notes: Event-study estimates θ(e) with 95\% confidence intervals. e = 0 is the first year after PV is reported. \drafting{{[}State whether intervals are pointwise or uniform.{]}}
+
+Table 4 reports the event-time effects for ever-separated women from the imputation estimator of Borusyak, Jaravel and Spiess (2024), which uses all untreated observations to impute counterfactual outcomes and is typically more precise than the Callaway--Sant'Anna estimator when, as here, cohorts are small. The estimates confirm the main results. Full-time employment falls by 4.5 points in the first year and by 7.1 points by the fifth. Non-participation rises by 8.3 points at once, then by about 5 points. Hours fall by between 2.1 and 2.7 in every year. Wage and salary income falls by \$1,000 in the first year and by about \$5,100 by the fifth, so the earnings loss grows over time. Household disposable income falls by about \$5,000 to \$5,600 in every year, and transfers rise by between \$2,700 and \$5,800. None of the 28 pre-event coefficients is significant at the 5\% level. \drafting{{[}Never-separated imputation estimates to come from the C run.{]}}
+
+\textbf{Table 4.} Event-time effects for ever-separated women, imputation estimator
+
+{\small\setlength{\tabcolsep}{4pt}\setlength{\ycolw}{0.092\linewidth}
+\begin{longtable}[]{@{}LYYYYYY@{}}
+\toprule\noalign{}
+Outcome & e = 0 & e = 1 & e = 2 & e = 3 & e = 4 & Smallest pre-event p \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Employed full-time (pp) & −4.5** (2.1) & −2.8 (2.5) & −4.0 (2.5) & −5.6** (2.8) & −7.1** (2.9) & 0.21 \\
+Not in the labour force (pp) & 8.3*** (2.1) & 8.9*** (2.5) & 5.9** (2.5) & 5.2* (2.8) & 5.5** (2.8) & 0.10 \\
+Weekly hours & −2.75*** (0.75) & −2.39*** (0.84) & −2.63*** (0.87) & −2.11** (1.01) & −2.39** (1.05) & 0.36 \\
+Wages and salaries (\$) & −1,017 (1,209) & −3,212** (1,413) & −5,223*** (1,682) & −4,244*** (1,614) & −5,123*** (1,720) & 0.32 \\
+Household disposable equivalised income (\$) & −5,196*** (1,135) & −5,351*** (1,242) & −5,616*** (1,465) & −5,026*** (1,531) & −5,295*** (1,573) & 0.34 \\
+Government benefit transfers (\$) & 2,718*** (581) & 4,924*** (714) & 5,780*** (801) & 4,077*** (920) & 3,532*** (849) & 0.18 \\
+SF-36 mental health (0--100) & −5.1*** (1.1) & −2.2** (1.1) & −1.8 (1.2) & −0.4 (1.2) & −1.0 (1.3) & 0.29 \\
+\end{longtable}
+}
+
+Notes: Borusyak, Jaravel and Spiess (2024) imputation estimator with woman and year fixed effects and age and its square as controls; horizons 0--4 and four pre-event coefficients. Standard errors in parentheses. The last column gives the smallest p-value among the four pre-event coefficients. Women whose fixed effect cannot be imputed (no untreated observation) are dropped. * p \textless{} 0.10, ** p \textless{} 0.05, *** p \textless{} 0.01.
+
+\hypertarget{b.-earnings-household-income-and-transfers}{%
+\subsection{B. Earnings, household income and transfers}\label{b.-earnings-household-income-and-transfers}}
+
+Table 5 turns to income. Again, significant effects are confined to ever-separated women. For them, PV reduces annual income from wages and salaries by \$\val{s01_r_wage:abs} (SE \val{s01_r_wage:se}; from a pre-event mean of \$25,261, a 13\% fall). The real hourly wage of employed women is unaffected, so the earnings loss operates through the extensive margin and hours rather than pay rates. \drafting{{[}The hourly wage is now current weekly wages divided by current usual hours, both at the interview; update from the final run.{]}} Equivalised household gross income falls by \$7,818 (15\%, from \$53,057) and equivalised household disposable income by \$5,250 (12\%, from \$45,084); the smaller fall in disposable income reflects the cushioning effect of the tax system, since gross income already includes government benefits. As Prediction 6 implies, the fall in household income is more than twice the fall in the woman's own earnings, mainly reflecting the loss of the partner's income when the couple separates, so for household income in particular our estimates capture the combined effect of PV and the separation that often follows it. The timing differs between the two margins: when we keep only PV reported while the woman was certainly still partnered, the employment loss is as large as in the main estimates but the five-year household income loss is much smaller (Online Appendix OA.A). The employment loss is immediate, while household income losses build up as the relationship ends. Government benefit transfers rise by \$4,328 a year (34\%, from \$12,587), reflecting greater eligibility for, and larger payments of, means-tested benefits. The differences between the two groups are significant for household income and transfers.
+
+\textbf{Table 5.} Effect of physical violence on income, transfers and taxes, by separation status (five-year average, 2022 A\$)
+
+{\small\setlength{\tabcolsep}{4pt}\setlength{\ycolw}{0.208\linewidth}
+\begin{longtable}[]{@{}LYYY@{}}
+\toprule\noalign{}
+Outcome & Ever separated & Never separated & Difference \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Income from wages and salaries & \val{s01_r_wage} & \val{s02_r_wage} & \val{diff_r_wage} \\
+Hourly wage (employed) & \val{s01_r_hrly_wage} & \val{s02_r_hrly_wage} & \val{diff_r_hrly_wage} \\
+Household gross equivalised income & \val{s01_r_hifefp_eq} & \val{s02_r_hifefp_eq} & \val{diff_r_hifefp_eq} \\
+Household disposable equivalised income & \val{s01_r_hifdip_eq} & \val{s02_r_hifdip_eq} & \val{diff_r_hifdip_eq} \\
+Government benefit transfers & \val{s01_r_bnfapt} & \val{s02_r_bnfapt} & \val{diff_r_bnfapt} \\
+Income tax paid & \val{s01_r_tax} & \val{s02_r_tax} & \val{diff_r_tax} \\
+Net contribution to government & \val{s01_r_netcontrib} & \val{s02_r_netcontrib} & \val{diff_r_netcontrib} \\
+Receives Parenting Payment (pp) & \val{s01_parpay} & \val{s02_parpay} & \val{diff_parpay} \\
+Receives child support (pp) & \val{s01_childsupp} & \val{s02_childsupp} & \val{diff_childsupp} \\
+Renting (pp) & \val{s01_rent} & \val{s02_rent} & \val{diff_rent} \\
+\end{longtable}
+}
+
+Notes: As for Table 3. Amounts in 2022 Australian dollars per year. Net contribution to government is income tax paid minus government benefit transfers. \drafting{{[}Check units: household equivalised versus individual amounts; prices to be moved to 2025--26 dollars in the final run.{]}}
+
+The event-study estimates show distinct dynamics across outcomes. Because income is measured over the previous financial year, part of the year measured at \emph{e} = 0 pre-dates the violence, so income effects at \emph{e} = 0 are attenuated (Section IV.B). With that caveat, the loss in wage and salary income grows over the five post-event years (Figure 2; post-event average −\$3,532, p = 0.012; imputation estimates rising from −\$1,000 at e = 0 to −\$5,100 at e = 4). The falls in equivalised household gross and disposable income are immediate and stable (Online Appendix Figure OA2 and Figure 3; disposable income average −\$5,282, p \textless{} 0.001). Benefit receipt follows an inverted U: it rises at once, peaks two years after the violence and then declines, while remaining significantly above that of comparison women (Figure 4; average +\$4,327, p \textless{} 0.001). For all of these outcomes the pre-event averages are small and insignificant.
+
+\textbf{Figure 2.} Effect of physical violence on income from wages and salaries (2022 A\$)
+
+\includegraphics[width=6.2in,height=3.72in]{media/image2.png}
+
+Notes: See Figure 1.
+
+\textbf{Figure 3.} Effect of physical violence on household disposable equivalised income (2022 A\$)
+
+\includegraphics[width=6.2in,height=3.72in]{media/image3.png}
+
+Notes: See Figure 1.
+
+\textbf{Figure 4.} Effect of physical violence on government benefit transfers (2022 A\$)
+
+\includegraphics[width=6.2in,height=3.72in]{media/image4.png}
+
+Notes: See Figure 1.
+
+\hypertarget{c.-the-never-separated-group}{%
+\subsection{C. The never-separated group}\label{c.-the-never-separated-group}}
+
+The absence of effects among never-separated women is itself informative. Only 3.5\% of these women ever report PV while partnered, a rate close to what one would expect for non-domestic violence, and the estimated effects of PV on every outcome are small and statistically insignificant. The imputation estimates for full-time employment are also insignificant in every year (between +2.3 and −5.4 points). We interpret this as evidence that non-domestic PV has little lasting effect on women's labour market outcomes, and hence that the effects we find for ever-separated women are driven by the domestic component of their PV. The contrast is sharpest for income: the difference between the groups is −\$5,657 (SE 2,409) for household disposable income and +\$4,570 (SE 863) for transfers. For labour market status it is less precise (full-time employment −3.1 points, SE 4.1), so we cannot rule out labour market effects of non-domestic violence of a similar size. An alternative interpretation is that women who suffer DV but never separate differ in ways that dampen their responses; we cannot rule this out with the present data.
+
+\hypertarget{d.-health}{%
+\subsection{D. Health}\label{d.-health}}
+
+Over the five-year window, the Callaway--Sant'Anna estimates for health are small and insignificant in both groups. For ever-separated women, the SF-36 mental health score is 1.3 points lower (SE 1.4) and the share in poor mental health 1.9 points higher (SE 3.4); for never-separated women the corresponding estimates are −0.7 and +5.7 points, neither significant at the 5\% level. General health, vitality and life satisfaction show no effects in either group.
+
+The five-year average hides a sharp short-run response. With the imputation estimator (Table 4), the mental health score of ever-separated women falls by 5.1 points in the year of the PV report (SE 1.1, p \textless{} 0.001), about a third of a standard deviation \drafting{{[}check the SD of ghmh in the estimation sample{]}}, and by 2.2 points the following year (p = 0.06). From the second year on the estimates are small and insignificant (−1.8, −0.4 and −1.0), and none of the pre-event coefficients is significant. \drafting{{[}Never-separated imputation estimates for mental health to come from the C run.{]}} This is the pattern of Prediction 4. The fall in mental health coincides with the fall in employment: full-time employment is 4.5 points lower and hours 2.7 lower in the same year. But while mental health recovers, full-time work, hours and household income do not, and earnings losses grow. Poor mental health is therefore a plausible trigger for the withdrawal from work, but not the reason it persists. The short-run response matches evidence from Norway, where DV reports are followed by a 35\% rise in mental health diagnoses in the year of the report (Bhuller et al.~2024), and from young Australian women, among whom suicidal thoughts and self-harm rise in the first year after a first report of partner abuse (Sobeck 2024).
+
+Dated from the start of the partnership, the health effects are more persistent (Section V.F): mental health is 3.8 points lower (SE 1.6) throughout partnerships in which PV is later reported, with no difference before the partnership began. This is the pattern of Prediction 7. The PV-dated estimates measure the spike around the violence against a pre-violence baseline that is already depressed, while the partnership-dated estimates capture the lower level of mental health over the whole relationship.
+
+\hypertarget{e.-mechanisms-and-fiscal-costs}{%
+\subsection{E. Mechanisms and fiscal costs}\label{e.-mechanisms-and-fiscal-costs}}
+
+Table 5 also reports the channels suggested by the model. Receipt of Parenting Payment, the main income support payment for single parents, rises by 8.2 percentage points (SE 2.4), and receipt of child support by 6.0 points (SE 2.6). Both are consistent with separation from a partner with whom the woman has children (Prediction 6). Housing tenure does not change: the share renting rises by an insignificant 0.8 points. Income tax paid falls by \$708 a year (SE 365, p = 0.052). Combining the fall in tax with the rise in transfers, each affected woman's net contribution to government falls by \$5,016 a year (SE 879), and by an implied \$6,724 for DV (Section VII). Over the five years we follow women, this amounts to roughly \$25,000--34,000 per affected woman, a direct fiscal cost of DV that is additional to the private losses. \drafting{{[}Check units of r\_netcontrib (individual or household) and move to 2025--26 dollars.{]}}
+
+Transfers therefore dampen the income loss but do not offset it. Lower income tax absorbs about a third of the fall in gross household income, which already includes the higher transfers, yet disposable income still falls by 12\%. The cushioning is larger for mothers. Comparing each group with control women of the same children status (Section VI.B), government transfers to women with a child aged 0--14 before PV rise by \$\val{s54_kids1_r_bnfapt:est} a year, more than their lost earnings of \$\val{s54_kids1_r_wage:abs}, with receipt of Parenting Payment up by \val{s54_kids1_parpay:est} percentage points and receipt of child support by \val{s54_kids1_childsupp:est} points. For women without a young child, transfers rise by \$\val{s54_kids0_r_bnfapt:est}, well short of their lost earnings of \$\val{s54_kids0_r_wage:abs}.\footnote{Receipt of Parenting Payment also rises among women without a child aged 0--14 before PV, most likely because some have a child after the violence; for this group we therefore report only total transfers.} As a result, equivalised household disposable income falls by \$\val{s54_kids1_r_hifdip_eq:abs} for mothers but by \$\val{s54_kids0_r_hifdip_eq:abs} for other women (gross income: \$\val{s54_kids1_r_hifefp_eq:abs} and \$\val{s54_kids0_r_hifefp_eq:abs}).
+
+\hypertarget{f.-effects-dated-from-the-start-of-an-abusive-partnership}{%
+\subsection{F. Effects dated from the start of an abusive partnership}\label{f.-effects-dated-from-the-start-of-an-abusive-partnership}}
+
+Table 6 reports the estimates dated from the start of the partnership (Section IV.E). The income results are clear. Household disposable income is flat before the partnership begins (pre-period average +\$347; joint pre-test p = 0.48), falls by \$7,700 in the first year, and stays \$8,700--9,700 lower in each later year, an average loss of \$8,895 a year (SE 2,510). Wage and salary income is \$4,000 lower (SE 1,960), again with no pre-trend (p = 0.77), with the fall starting in the second year. Transfers are \$1,800 higher (p = 0.10). Mental health is 3.8 points lower (SE 1.6; pre-test p = 0.74), and this estimate is stable across all three versions. These results support Prediction 7 and generalise the finding of Adams et al.~(2024), based on police reports in Finland, to violence reported in a survey.
+
+The labour market estimates are larger but less secure. Full-time employment and employment are about 12 points lower, non-participation 11 points higher and hours 5.6 lower, all highly significant. But the joint pre-tests reject for full-time employment (p = 0.02), employment (p \textless{} 0.001) and hours (p = 0.002). The reason is the base year: in the year before the partnership begins, women entering abusive partnerships are unusually likely to work full-time, about 10 points more than two years earlier. Measured against the average of the four pre-partnership years, the fall in full-time employment is about 9 points, and without the weights it is 4.2 points and insignificant. We therefore treat the labour market estimates from this design as indicative. They are of the same order as Adams et al.'s 6.7 point fall in employment in the first year of an abusive partnership. \drafting{{[}Consider re-estimating with a base of e = −2 or the average of e = −4 to −1, and with the larger sample from waves 1--25.{]}}
+
+\textbf{Table 6.} Effects of an abusive partnership, dated from the start of co-residence (average over e = 0,\ldots,4)
+
+{\small\setlength{\tabcolsep}{4pt}\setlength{\ycolw}{0.115\linewidth}
+\begin{longtable}[]{@{}LYYYYY@{}}
+\toprule\noalign{}
+Outcome & Main & Pre-period average & Joint pre-test p & PV in start year counted & Unweighted \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Employed full-time (pp) & −12.1*** (3.4) & −3.8 (4.5) & 0.02 & −12.1*** (3.4) & −4.2 (3.5) \\
+Employed (pp) & −12.4*** (3.2) & −8.2* (4.3) & 0.00 & −11.9*** (3.2) & −7.7** (3.3) \\
+Not in the labour force (pp) & 11.0*** (3.3) & 4.0 (3.7) & 0.06 & 10.7*** (3.3) & 8.7*** (3.3) \\
+Weekly hours & −5.6*** (1.2) & −1.7 (1.7) & 0.00 & −5.5*** (1.2) & −2.9** (1.3) \\
+Wages and salaries (\$) & −3,999** (1,960) & 1,975 (2,509) & 0.77 & −4,036** (1,943) & −3,549* (1,962) \\
+Household disposable equivalised income (\$) & −8,895*** (2,511) & 347 (2,595) & 0.48 & −8,874*** (2,488) & −10,840*** (2,518) \\
+Government benefit transfers (\$) & 1,772 (1,084) & −231 (965) & 0.77 & 1,829* (1,071) & 1,032 (1,148) \\
+SF-36 mental health (0--100) & −3.8** (1.6) & −1.6 (1.7) & 0.74 & −3.8** (1.5) & −3.4** (1.6) \\
+Poor mental health, MHI-5 ≤ 52 (pp) & 5.8 (4.2) & 4.6 (4.9) & 0.42 & 5.5 (4.1) & 5.5 (4.3) \\
+Life satisfaction (0--10) & 0.10 (0.12) & −0.14 (0.14) & 0.36 & 0.11 (0.12) & 0.12 (0.13) \\
+\end{longtable}
+}
+
+Notes: Equation 4. 126 abusive and 2,277 comparison partnerships. Individual and start-year-by-event-time fixed effects; base year e = −1. Main and `PV in start year counted' columns weight comparison women to match abusive-partnership women in the year before cohabitation. Pre-period average is the mean of δ\textsubscript{e} over e = −4,\ldots,−2; the joint test is of δ\textsubscript{−4} = δ\textsubscript{−3} = δ\textsubscript{−2} = 0. Standard errors clustered by woman in parentheses. * p \textless{} 0.10, ** p \textless{} 0.05, *** p \textless{} 0.01.
+
+\hypertarget{vi.-robustness-and-heterogeneity}{%
+\section{VI. Robustness and Heterogeneity}\label{vi.-robustness-and-heterogeneity}}
+
+\hypertarget{a.-robustness}{%
+\subsection{A. Robustness}\label{a.-robustness}}
+
+Online Appendix Table OA1 reports the full set of robustness checks; here we summarize the findings that bear most on interpretation. First, splitting women by separation status matters in the way the model predicts. Pooling all partnered women, the effect on full-time work is −3.3 points (SE 1.8) and on household income −\$3,133 (SE 1,115), about 60\% of the ever-separated estimates, as expected if non-domestic violence dilutes the domestic violence in the pooled sample (Prediction 1). Second, the employment results do not rest on violence that follows separation. Dropping the 43 women whose first PV report definitely post-dates the separation slightly strengthens them (full-time −6.1 points), and keeping only reports that definitely occurred while partnered gives −6.6 points for full-time work. The household income effect in that subsample is smaller and insignificant (−\$1,264, SE 1,596), which suggests that violence around separation matters most for household income. \drafting{{[}Interpret once the remaining household income specifications are in.{]}} Third, the effects are largest when the violence most clearly occurs within a current relationship: counting PV as `while partnered' only if a partner is present at the interview gives a fall in full-time employment of 8.3 points and a rise in non-participation of 9.3 points.
+
+Fourth, two placebo tests support a causal reading of the employment results. Pretending that PV occurred three years earlier, using only pre-PV years, gives no effect on full-time employment (−0.5 points, SE 2.5). Treating the first report of a property crime while partnered as the event, an adverse shock recorded in the same question that should not change bargaining or safety within the couple, gives no effect on full-time employment (−0.7, SE 2.4) or non-participation (+0.8, SE 2.2). The early-dating placebo does show a rise in non-participation (+4.6 points, SE 2.6, p = 0.07), in line with the pre-event drift in Online Appendix Figure OA1, so we treat the non-participation results with caution. Fifth, across the 18 specifications that keep a reasonably large treated sample, including alternative control groups, estimators, covariates, population weights, the exclusion of 2020--21 and different event windows, the full-time estimate lies between −3.3 and −8.3 points.
+
+Finally, we also computed the sensitivity bounds of Rambachan and Roth (2023). With cohorts of this size the pre-period coefficients are imprecise, so the bounds become wide even under small departures from parallel trends; they could only be informative if the estimates were very precise. We report them in an unpublished appendix and rely instead on the joint test of the event-study leads, the placebo tests and the imputation estimates.
+
+\hypertarget{b.-heterogeneity}{%
+\subsection{B. Heterogeneity}\label{b.-heterogeneity}}
+
+Prediction 5 implies that the response should be largest for women closest to the participation margin, and is ambiguous for mothers. Table 7 reports estimates by age, by whether the woman has a child aged 0--14 and by education, each measured in the year before PV. Because these characteristics also shape labour market trends, each subgroup of treated women is compared only with control women in the same group: the control person-years are restricted to the same age group, the same children status or the same education. No split controls for its own indicator; the age splits keep age as a linear covariate, and the mothers' estimates control for the number of children aged 0--14. The employment losses are concentrated among women without young children: their full-time employment falls by \val{s54_kids0_ftemp:abs} points (SE \val{s54_kids0_ftemp:se}), employment by \val{s54_kids0_emp:abs} points and weekly hours by \val{s54_kids0_hrs:abs}, and non-participation rises by \val{s54_kids0_nilf:est} points. For mothers, the falls in full-time employment (\val{s54_kids1_ftemp:abs} points, SE \val{s54_kids1_ftemp:se}) and part-time employment (\val{s54_kids1_ptemp:abs} points) are small and insignificant, but non-participation rises by \val{s54_kids1_nilf:est} points (SE \val{s54_kids1_nilf:se}) while unemployment falls by \val{s54_kids1_unemp:abs}, suggesting that some mothers stop looking for work rather than leave a job. Mothers' household income falls by much less than that of other women, because their transfers rise by more (Section V.E). By age, the employment response is concentrated among women under 30, a group close in age to the young women studied by Sobeck (2025): their full-time employment falls by \val{s56_young1_ftemp:abs} points (SE \val{s56_young1_ftemp:se}), against \val{s56_age30p1_ftemp:abs} points (SE \val{s56_age30p1_ftemp:se}) for women aged 30 and over, although household income falls significantly in both groups. The effects for women who left school at Year 11 or below and for those who completed Year 12 are similar (\val{s55_lowed1_ftemp} and \val{s55_lowed0_ftemp} points). The subgroups are small and the estimates should be read as indicative; we have not tested formally whether the subgroup effects differ. The split by full-time work before PV is dominated by mean reversion (women working full-time before PV are bound to become less likely to do so, and vice versa) and we do not interpret it. We do not split by whether PV is reported more than once: repeat reporting happens after the first report and partly depends on it, and there is no comparable control group.
+
+\textbf{Table 7.} Heterogeneity in the effects for ever-separated women (five-year average)
+
+{\small\setlength{\tabcolsep}{4pt}\setlength{\ycolw}{0.208\linewidth}
+\begin{longtable}[]{@{}LYYY@{}}
+\toprule\noalign{}
+Subgroup (at the year before PV) & Full-time (pp) & Not in labour force (pp) & HH disposable income (\$) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Aged under 30 & \val{s56_young1_ftemp} & \val{s56_young1_nilf} & \val{s56_young1_r_hifdip_eq} \\
+Aged 30 and over & \val{s56_age30p1_ftemp} & \val{s56_age30p1_nilf} & \val{s56_age30p1_r_hifdip_eq} \\
+Child aged 0--14 & \val{s54_kids1_ftemp} & \val{s54_kids1_nilf} & \val{s54_kids1_r_hifdip_eq} \\
+No child aged 0--14 & \val{s54_kids0_ftemp} & \val{s54_kids0_nilf} & \val{s54_kids0_r_hifdip_eq} \\
+Left school at Year 11 or below & \val{s55_lowed1_ftemp} & \val{s55_lowed1_nilf} & \val{s55_lowed1_r_hifdip_eq} \\
+Completed Year 12 & \val{s55_lowed0_ftemp} & \val{s55_lowed0_nilf} & \val{s55_lowed0_r_hifdip_eq} \\
+Full-time in year before PV & \val{s50_ftpre1_ftemp} & \val{s50_ftpre1_nilf} & \val{s50_ftpre1_r_hifdip_eq} \\
+Not full-time in year before PV & \val{s50_ftpre0_ftemp} & \val{s50_ftpre0_nilf} & \val{s50_ftpre0_r_hifdip_eq} \\
+\end{longtable}
+}
+
+Notes: Callaway--Sant'Anna doubly robust estimates (no state dummies). In the age, children and education splits, treated women in each subgroup are compared with never-treated ever-separated women in the same group (control person-years restricted to the same age group, children status or education); in the split by full-time work before PV, with all never-treated ever-separated women. No split controls for its own indicator: the age splits control for age (linear), education and children; the children splits for age, its square and education, and for mothers also the number of children aged 0--14; the education splits for age, its square and children; the full-time splits for age, its square, education and children. Standard errors in parentheses. The split by full-time work before PV mechanically reflects mean reversion. * p \textless{} 0.10, ** p \textless{} 0.05, *** p \textless{} 0.01.
+
+\hypertarget{vii.-from-physical-violence-to-domestic-violence}{%
+\section{VII. From Physical Violence to Domestic Violence}\label{vii.-from-physical-violence-to-domestic-violence}}
+
+Table 8 applies the decomposition in Section IV.D. With shares reporting PV while partnered of \val{p_s} among ever-separated and \val{p_n} among never-separated women, Equation 3 gives β\textsubscript{DV} = 1.30β\textsubscript{s} − 0.30β\textsubscript{n}. We compute it using both the raw never-separated estimate and the estimate reweighted to the pre-violence characteristics of ever-separated treated women. The implied effect of DV on full-time employment is −6.5 percentage points (SE 3.2), 17\% larger than the PV estimate. The implied effects on non-participation (+7.4 points), hours (−2.7), wage and salary income (−\$4,259), equivalised household disposable income (−\$7,114) and transfers (+\$5,703) are 25--33\% larger than the PV estimates, and all are significant. The implied fall in each woman's net contribution to government is \$6,724 a year. For mental health the implied DV effect over the five-year window is small and insignificant (−1.5, SE 1.9), consistent with the short-lived health response found in Section V.D. Reweighting the never-separated group makes little difference. Online Appendix OA.C reports the implied effect of non-domestic violence and an external check on the equal-incidence assumption.
+
+\textbf{Table 8.} Implied effects of domestic violence
+
+{\small\setlength{\tabcolsep}{4pt}\setlength{\ycolw}{0.150\linewidth}
+\begin{longtable}[]{@{}LYYYY@{}}
+\toprule\noalign{}
+Outcome & PV, ever separated (β\textsubscript{s}) & PV, never separated (β\textsubscript{n}) & DV, Equation 3 & DV, reweighted β\textsubscript{n} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Employed full-time (pp) & \val{s01_ftemp} & \val{s02_ftemp} & \val{dvn_ftemp} & \val{dvnrw_ftemp} \\
+Not in the labour force (pp) & \val{s01_nilf} & \val{s02_nilf} & \val{dvn_nilf} & \val{dvnrw_nilf} \\
+Weekly hours & \val{s01_hrs} & \val{s02_hrs} & \val{dvn_hrs} & \val{dvnrw_hrs} \\
+Wages and salaries (\$) & \val{s01_r_wage} & \val{s02_r_wage} & \val{dvn_r_wage} & \val{dvnrw_r_wage} \\
+Household gross equivalised income (\$) & \val{s01_r_hifefp_eq} & \val{s02_r_hifefp_eq} & \val{dvn_r_hifefp_eq} & \val{dvnrw_r_hifefp_eq} \\
+Household disposable equivalised income (\$) & \val{s01_r_hifdip_eq} & \val{s02_r_hifdip_eq} & \val{dvn_r_hifdip_eq} & \val{dvnrw_r_hifdip_eq} \\
+Government benefit transfers (\$) & \val{s01_r_bnfapt} & \val{s02_r_bnfapt} & \val{dvn_r_bnfapt} & \val{dvnrw_r_bnfapt} \\
+Net contribution to government (\$) & \val{s01_r_netcontrib} & \val{s02_r_netcontrib} & \val{dvn_r_netcontrib} & \val{dvnrw_r_netcontrib} \\
+SF-36 mental health & \val{s01_ghmh} & \val{s02_ghmh} & \val{dvn_ghmh} & \val{dvnrw_ghmh} \\
+\end{longtable}
+}
+
+Notes: β\textsubscript{s} and β\textsubscript{n} from Tables 3 and 5. Columns 4 and 5 apply Equation 3 with p\textsubscript{s} = 0.150 and p\textsubscript{n} = 0.035, using the raw and the reweighted never-separated estimates. Standard errors in parentheses treat p\textsubscript{s} and p\textsubscript{n} as known and β\textsubscript{s} and β\textsubscript{n} as independent. * p \textless{} 0.10, ** p \textless{} 0.05, *** p \textless{} 0.01.
+
+Both identifying assumptions, if violated, would most plausibly make these implied effects too small, so we read them as a lower bound on the cost of DV for women who leave violent relationships (Online Appendix OA.C).
+
+\hypertarget{viii.-discussion-and-conclusion}{%
+\section{VIII. Discussion and Conclusion}\label{viii.-discussion-and-conclusion}}
+
+This paper has shown that a household panel with a generic victimisation question can be used to estimate the economic consequences of domestic violence. Exploiting the much higher incidence of physical violence among women who separate from a partner, we find that a first episode of PV while partnered leads ever-separated women to withdraw from full-time work, with large and lasting falls in earnings and household income that higher government transfers, mainly payments to mothers, dampen but do not offset. Mental health falls sharply at the time of the violence and recovers within two years, but the economic losses persist for at least five years and the loss of earnings grows. Dated from the start of the partnership, household income and mental health are lower throughout abusive relationships. The employment losses are concentrated among women without young children and women under 30; mothers' employment changes little, and higher transfers cushion more of their income loss. A Wald-type decomposition across the two groups suggests the effects of DV are roughly a fifth to a third larger than those of PV. We find no effects for women who never separate, consistent with violence in that group being mostly non-domestic.
+
+These findings matter for policy in four ways. First, the persistence of the economic losses after mental health has recovered implies that support for victim-survivors should extend well beyond the immediate crisis, and should focus on returning to work, for example through employment, training and childcare support. Second, the contrast between mothers and other women shows how much the design of income support matters. Mothers who leave receive Parenting Payment and child support, which replace more than their lost earnings, whereas the transfers received by women without dependent children, who suffer the largest employment losses, replace well under half of theirs, so help with returning to work may matter most for them. Third, the rise in transfer receipt and the fall in tax paid show that a substantial share of the private cost of DV, about \$5,000--6,700 a year per affected woman, is borne by the public purse, strengthening the fiscal case for prevention. Fourth, the partnership-dated estimates show that the harm begins well before violence is reported, so measures that help women recognise and leave abusive relationships earlier may have large economic as well as personal benefits. \drafting{{[}Link to current Australian policy, e.g.~family and domestic violence leave or the Leaving Violence Program, if appropriate; verify current policy details.{]}}
+
+Our approach has limitations. We do not observe the perpetrator, and must infer the domestic share of PV from group differences in prevalence. Separation status is defined over the whole panel and may itself respond to violence, so our main estimates for ever-separated women capture the combined consequences of violence and the relationship breakdown that often follows it. For many policy purposes this combined effect is the relevant one, and the checks in Section VI.A show that the employment results do not depend on violence that follows separation. The samples are small, so pre-trend tests and sensitivity analyses have little power, and some estimates, notably those for non-participation and for the labour market in the partnership-dated design, should be treated with caution. Finally, PV captures only physical violence, not coercive control or economic abuse. HILDA does not let us follow men who were violent into their later relationships: about half of partners who leave the household drop out of the survey, so we cannot test, as Adams et al.~(2024) do, whether violent men harm the economic outcomes of their later partners. Future work could use the longer panel now available (waves 1--25), link survey and administrative records to follow former partners, combine our design with the PSS or with linked administrative data to test the equal-incidence assumption behind the decomposition, and study effects on housing and children.
+
+A final implication concerns data. Our approach rests on a single, inexpensive self-completion item, yet few household panels carry one: SOEP has no such question, and Understanding Society has asked all adults only since 2019--21, within a module on harassment. Adding an annual question on physical violence to other household panels, ideally one that also asks about the respondent's relationship to the perpetrator, would allow this analysis to be repeated and extended in many more countries at little cost.
+
+\hypertarget{references}{%
+\section{References}\label{references}}
+
+Adams, A., Huttunen, K., Nix, E. and Zhang, N. (2024). ``The Dynamics of Abusive Relationships.'' \emph{Quarterly Journal of Economics}, 139(4), 2135--2180. https://doi.org/10.1093/qje/qjae022
+
+Aizer, A. (2010). ``The Gender Wage Gap and Domestic Violence.'' \emph{American Economic Review}, 100(4), 1847--1859. \drafting{{[}verify{]}}
+
+Akerlof, G. and Kranton, R. (2000). ``Economics and Identity.'' \emph{Quarterly Journal of Economics}, 115(3), 715--753. \drafting{{[}verify{]}}
+
+Angelucci, M. (2008). \drafting{{[}Full reference needed.{]}}
+
+Australian Bureau of Statistics (2023a). \emph{Personal Safety, Australia, 2021--22.} Canberra: ABS. https://www.abs.gov.au/statistics/people/crime-and-justice/personal-safety-australia/latest-release
+
+Australian Bureau of Statistics (2023b). \emph{Physical Violence, 2021--22.} Canberra: ABS. https://www.abs.gov.au/statistics/people/crime-and-justice/physical-violence/2021-22
+
+Borusyak, K., Jaravel, X. and Spiess, J. (2024). ``Revisiting Event-Study Designs: Robust and Efficient Estimation.'' \emph{Review of Economic Studies}, 91(6), 3253--3285. \drafting{{[}verify pages{]}}
+
+Bhuller, M., Dahl, G. B., Løken, K. V. and Mogstad, M. (2024). ``Domestic Violence Reports and the Mental Health and Well-being of Victims and Their Children.'' \emph{Journal of Human Resources}, 59(S), S152--S186. \drafting{{[}Slides cite `Bhuller et al., 2023' for employment effects; confirm this is the intended paper.{]}}
+
+Bindler, A. and Ketel, N. (2022). ``Scaring or Scarring? Labor Market Effects of Criminal Victimization.'' \emph{Journal of Labor Economics}. \drafting{{[}Add volume and pages.{]}}
+
+Blom, N. and Gash, V. (2023). ``Measures of Violence within the United Kingdom Household Longitudinal Survey and the Crime Survey for England and Wales: An Empirical Assessment.'' \emph{Social Sciences}, 12(12), 649. https://doi.org/10.3390/socsci12120649
+
+Bobonis, G., González-Brenes, M. and Castro, R. (2013). \drafting{{[}Full reference needed.{]}}
+
+Bowlus, A. and Seitz, S. (2006). \drafting{{[}Full reference needed.{]}}
+
+Callaway, B. and Sant'Anna, P. H. C. (2021). ``Difference-in-Differences with Multiple Time Periods.'' \emph{Journal of Econometrics}, 225(2), 200--230.
+
+Chapman, B. and Taylor, M. (2022). ``Partner Violence and the Financial Well-Being of Women: HILDA Research Results.'' Unpublished manuscript, Australian National University, May 2022. Earlier version of this paper.
+
+de Chaisemartin, C. and D'Haultfœuille, X. (2018). ``Fuzzy Differences-in-Differences.'' \emph{Review of Economic Studies}, 85(2), 999--1028. \drafting{{[}verify{]}}
+
+Ericsson, S. (2019). \drafting{{[}Full reference needed; check spelling.{]}}
+
+Fadlon, I. and Nielsen, T. H. (2021). ``Family Labor Supply Responses to Severe Health Shocks: Evidence from Danish Administrative Records.'' \emph{American Economic Journal: Applied Economics}, 13(3), 1--30. \drafting{{[}verify{]}}
+
+Gray, C. and Hansen, K. (2025). ``Did the First COVID-19 National Lockdown Lead to an Increase in Domestic Abuse in the U.K.'s Capital City of London?'' \emph{Journal of Interpersonal Violence}, 40(5--6). https://doi.org/10.1177/08862605241259009 \drafting{{[}add pages{]}}
+
+Hahn, M. H., Macalalad, N. and Wilkins, R. (2023). ``HILDA Tax and Benefit Model, Release 22'' (Stata program). HILDA Program Library, Melbourne Institute: Applied Economic \& Social Research, University of Melbourne. \drafting{{[}Check the year of the Release 22 program.{]}}
+
+Hidrobo, M., Peterman, A. and Heise, L. (2016). \drafting{{[}Full reference needed.{]}}
+
+Macmillan, R. and Gartner, R. (1999). \drafting{{[}Full reference needed.{]}}
+
+Jofre-Bonet, M., Rossello-Roig, M. and Serra-Sastre, V. (2024). ``Intimate Partner Violence and Children's Health Outcomes.'' \emph{SSM -- Population Health}, 25, 101611. https://doi.org/10.1016/j.ssmph.2024.101611
+
+Ortiz-Villavicencio, M. and Sant'Anna, P. H. C. (2025). ``Better Understanding Triple Differences Estimators.'' arXiv:2505.09942.
+
+Rambachan, A. and Roth, J. (2023). ``A More Credible Approach to Parallel Trends.'' \emph{Review of Economic Studies}, 90(5), 2555--2591. \drafting{{[}verify pages{]}}
+
+Roth, J., Sant'Anna, P. H. C., Bilinski, A. and Poe, J. (2023). ``What's Trending in Difference-in-Differences? A Synthesis of the Recent Econometrics Literature.'' \emph{Journal of Econometrics}, 235(2), 2218--2244. \drafting{{[}verify pages{]}}
+
+Rezey, M. L. (2020). ``Separated Women's Risk for Intimate Partner Violence: A Multiyear Analysis Using the National Crime Victimization Survey.'' \emph{Journal of Interpersonal Violence}, 35(5--6), 1055--1080. \drafting{{[}verify issue{]}}
+
+Roth, J. (2022). ``Pretest with Caution: Event-Study Estimates after Testing for Parallel Trends.'' \emph{American Economic Review: Insights}, 4(3), 305--322.
+
+Sant'Anna, P. H. C. and Zhao, J. (2020). ``Doubly Robust Difference-in-Differences Estimators.'' \emph{Journal of Econometrics}, 219(1), 101--122.
+
+Strezhnev, A. (2023). ``Decomposing Triple-Differences Regression under Staggered Adoption.'' arXiv:2307.02735.
+
+Saxby, K., Shortridge, T. and Sobeck, K. (forthcoming). ``Identifying Domestic Violence Victim-Survivors and Perpetrators Using Administrative Data: International Approaches and Possibilities with Australian Administrative Data.'' \emph{Australian Economic Review}.
+
+Skafida, V., Feder, G. and Barter, C. (2023). ``Asking the Right Questions? A Critical Overview of Longitudinal Survey Data on Intimate Partner Violence and Abuse among Adults and Young People in the UK.'' \emph{Journal of Family Violence}, 38, 1095--1109.
+
+Sobeck, K. (2025). ``The Impact of Domestic Violence on the Employment, Educational, and Mental Health Outcomes of Young Women.'' Working paper, version of 16 January 2025.
+
+Summers, A., Shortridge, T. and Sobeck, K. (2025). \emph{The Cost of Domestic Violence to Women's Employment and Education.} Sydney: University of Technology Sydney. Produced with funding from the Paul Ramsay Foundation. https://doi.org/10.71741/4pyxmbnjaq.28489736
+
+Stevenson, B. and Wolfers, J. (2006). ``Bargaining in the Shadow of the Law: Divorce Laws and Family Distress.'' \emph{Quarterly Journal of Economics}, 121(1), 267--288.
+
+Tabor, E. (2025). ``The Potential of Longitudinal Data to Inform Domestic Abuse Policy: A Case Study Exploring the Influence of the Millennium Cohort Study on the Domestic Abuse Act 2021.'' CLS Working Paper 2025/2. London: UCL Centre for Longitudinal Studies.
+
+Wilkins, R. (2014). ``Derived Income Variables in the HILDA Survey Data: The HILDA Survey `Income Model'.'' HILDA Project Technical Paper Series No.~1/14, Melbourne Institute of Applied Economic and Social Research, University of Melbourne.
+
+Women's Aid (2019). \emph{The Domestic Abuse Report 2019: The Economics of Abuse.} \drafting{{[}Full reference needed.{]}}
+
+World Health Organization (2025). \emph{Violence Against Women Prevalence Estimates, 2023: Global, Regional and National Prevalence Estimates for Intimate Partner Violence against Women and Non-Partner Sexual Violence against Women.} Geneva: WHO. https://www.who.int/publications/i/item/9789240116962
+
+Zhang, \drafting{{[}initial{]}} and Breunig, R. (2023). \drafting{{[}Full reference needed.{]}}
+
+\drafting{{[}Add HILDA data citation and HILDA tax and benefit model reference.{]}}
+
+\hypertarget{online-appendix}{%
+\section{Online Appendix}\label{online-appendix}}
+
+\drafting{{[}For review this appendix is attached to the paper, as JHR allows; at acceptance it becomes a separate file with its own title page. It does not count towards the 40-page limit.{]}}
+
+\hypertarget{oa.a-full-robustness-results}{%
+\section{OA.A Full Robustness Results}\label{oa.a-full-robustness-results}}
+
+Our main comparison group is women who never report PV while partnered. Even after conditioning on covariates, they may differ from women who experience violence in ways that also affect their labour market trajectories. As a stronger test, we also estimate the effects using only women who eventually report PV while partnered. Women who first report violence in a later year then serve as controls for women who report it earlier (the not-yet-treated comparison group of Callaway and Sant'Anna 2021), an approach Fadlon and Nielsen (2021) use for severe health shocks. Whatever makes a woman more likely to experience violence at some point is then held constant, and identification comes only from the timing of the first report. The assumption becomes that this timing is as good as random conditional on covariates. The design has costs. It discards the never-treated women, reducing precision; effects at long horizons are identified only from cohorts with women treated at least five years later; and if women who will soon report PV are already in abusive relationships, it is biased towards zero. Results are reported as specifications 15 and 15n below.
+
+Table OA1 reports the five-year average effects for ever-separated women on full-time employment, non-participation and household disposable income under each alternative specification. \drafting{{[}Household income column to be completed when run B finishes; the full set of outcomes, pre-trend p-values, numbers treated and minimum detectable effects go in Appendix Table A3.{]}} The estimate for full-time employment is remarkably stable: across the 18 specifications that keep a reasonably large treated sample, it lies between −3.3 and −8.3 points, and both placebos are close to zero.
+
+\textbf{Table OA1.} Robustness of the main estimates for ever-separated women (five-year average)
+
+{\small\setlength{\tabcolsep}{4pt}\setlength{\ycolw}{0.208\linewidth}
+\begin{longtable}[]{@{}LYYY@{}}
+\toprule\noalign{}
+Specification {[}spec{]} & Full-time (pp) & Not in labour force (pp) & HH disposable income (\$) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Main estimate {[}01{]} & \val{s01_ftemp} & \val{s01_nilf} & \val{s01_r_hifdip_eq} \\
+Separate 0--3 years after PV {[}10{]} & \val{s10_ftemp} & \val{s10_nilf} & \val{s10_r_hifdip_eq} \\
+Only years after first separation {[}12{]} & \val{s12_ftemp} & \val{s12_nilf} & \val{s12_r_hifdip_eq} \\
+All partnered women, no split {[}13{]} & \val{s13_ftemp} & \val{s13_nilf} & \val{s13_r_hifdip_eq} \\
+Excluding gap separations {[}14{]} & \val{s14_ftemp} & \val{s14_nilf} & \val{s14_r_hifdip_eq} \\
+Timing only, ever separated {[}15{]} & \val{s15_ftemp} & \val{s15_nilf} & \val{s15_r_hifdip_eq} \\
+Timing only, never separated {[}15n{]} & \val{s15n_ftemp} & \val{s15n_nilf} & \val{s15n_r_hifdip_eq} \\
+Drop PV after separation (CPQ month) {[}20{]} & \val{s20_ftemp} & \val{s20_nilf} & \val{s20_r_hifdip_eq} \\
+Only PV surely while partnered {[}21{]} & \val{s21_ftemp} & \val{s21_nilf} & \val{s21_r_hifdip_eq} \\
+Partner present at PV interview {[}22{]} & \val{s22_ftemp} & \val{s22_nilf} & \val{s22_r_hifdip_eq} \\
+Drop PV after separation (SCQ quarters) {[}23{]} & \val{s23_ftemp} & \val{s23_nilf} & \val{s23_r_hifdip_eq} \\
+Placebo: property crime {[}41{]} & \val{s41_ftemp} & \val{s41_nilf} & \val{s41_r_hifdip_eq} \\
+Not-yet-treated controls {[}30{]} & \val{s30_ftemp} & \val{s30_nilf} & \val{s30_r_hifdip_eq} \\
+No covariates {[}31{]} & \val{s31_ftemp} & \val{s31_nilf} & \val{s31_r_hifdip_eq} \\
+No state dummies {[}32{]} & \val{s32_ftemp} & \val{s32_nilf} & \val{s32_r_hifdip_eq} \\
+Outcome regression {[}33{]} & \val{s33_ftemp} & \val{s33_nilf} & \val{s33_r_hifdip_eq} \\
+Universal base period {[}34{]} & −5.5** (2.3) & 5.6** (2.6) & \drafting{{[}pending{]}} \\
+HILDA population weights {[}35{]} & \val{s35_ftemp} & \val{s35_nilf} & \val{s35_r_hifdip_eq} \\
+Excluding 2020--21 {[}36{]} & \val{s36_ftemp} & \val{s36_nilf} & \val{s36_r_hifdip_eq} \\
+Window −3 to +3 {[}37{]} & \val{s37_ftemp} & \val{s37_nilf} & \val{s37_r_hifdip_eq} \\
+Window −5 to +6 {[}38{]} & \val{s38_ftemp} & \val{s38_nilf} & \val{s38_r_hifdip_eq} \\
+Anticipation: base two years before {[}39{]} & \val{s39_ftemp} & \val{s39_nilf} & \val{s39_r_hifdip_eq} \\
+Anticipation, never separated {[}39n{]} & \val{s39n_ftemp} & \val{s39n_nilf} & \val{s39n_r_hifdip_eq} \\
+Placebo: PV dated three years early {[}40{]} & \val{s40_ftemp} & \val{s40_nilf} & \val{s40_r_hifdip_eq} \\
+\end{longtable}
+}
+
+Notes: Callaway--Sant'Anna doubly robust estimates; standard errors in parentheses. Specifications are described in Sections OA.A.1--OA.A.3. Spec 12 rests on few treated women and is shown for completeness. * p \textless{} 0.10, ** p \textless{} 0.05, *** p \textless{} 0.01.
+
+\hypertarget{oa.a.1-separation-status-and-the-timing-of-violence}{%
+\subsection{OA.A.1 Separation status and the timing of violence}\label{oa.a.1-separation-status-and-the-timing-of-violence}}
+
+\begin{itemize}
+\item
+  \textbf{Separation soon after violence} {[}spec 10{]}. Treated women whose first separation comes within three years after PV show a smaller and imprecise fall in full-time work (−3.6 points, SE 4.8) but a large rise in non-participation (+6.7, p = 0.07) and a large fall in household income (−\$8,646, SE 2,690).
+\item
+  \textbf{Pre-determined separation status} {[}spec 12{]}. Restricting to years after each woman's first separation leaves too few treated women for precise estimates (full-time −17.0 points, SE 9.1).
+\item
+  \textbf{All partnered women} {[}spec 13{]}. Without the split by separation status, the effect on full-time work is −3.3 points (SE 1.8) and on household income −\$3,133 (SE 1,115), about 60\% of the ever-separated estimates. This is what Prediction 1 implies: pooling the groups lowers the domestic share of PV.
+\item
+  \textbf{Spurious separations} {[}spec 14{]}. Excluding women whose only recorded separations follow a gap in interviews changes little (full-time −5.1, non-participation +5.6, household income −\$5,752).
+\item
+  \textbf{Violence after separation} {[}specs 20, 21, 23{]}. Dropping the women whose first PV report definitely post-dates the separation, dated by the month the couple stopped living together (spec 20, 285 treated women) or by the quarters marked in the self-completion questionnaire (spec 23, 288 treated women), slightly strengthens the employment results (full-time −6.5 points in both). Keeping only reports that definitely occurred while partnered (spec 21, 197 treated women) gives −6.9 points for full-time work and +7.2 for non-participation, but a much smaller and insignificant household income effect (−\$995, SE 1,580). The employment loss is therefore immediate whatever the timing of separation, while household income losses build up as the relationship ends and the partner's income is lost.
+\item
+  \textbf{Partner present} {[}spec 22{]}. Counting PV as `while partnered' only if a partner is present at the interview gives the largest employment effects (full-time −8.8, non-participation +8.9 points), while the household income effect is close to zero (+\$20, SE 1,690).
+\end{itemize}
+
+\hypertarget{oa.a.2-comparison-group-estimator-and-sample}{%
+\subsection{OA.A.2 Comparison group, estimator and sample}\label{oa.a.2-comparison-group-estimator-and-sample}}
+
+\begin{itemize}
+\item
+  \textbf{Timing-only design} {[}specs 15, 15n{]} (Online Appendix OA.A). Using only women who eventually report PV, the effect on full-time work is −4.2 points (SE 3.0) for ever-separated women, close to the main estimate but less precise, and the household income effect is −\$4,425 (SE 1,792). For never-separated women the income effect is small and insignificant (−\$1,321).
+\item
+  \textbf{Estimator and covariates} {[}specs 30--34{]}. Not-yet-treated controls (−5.6), no covariates (−3.9), no state dummies (−5.0), the outcome-regression estimator (−5.3) and a universal base period (−5.5) all give similar effects on full-time work.
+\item
+  \textbf{Weights, COVID and window} {[}specs 35--38{]}. HILDA population weights (−6.6), excluding 2020--21 (−5.1) and shorter or longer event windows (−5.0, −5.5) leave the full-time estimate unchanged. With population weights the non-participation effect halves and becomes insignificant (+2.9).
+\item
+  \textbf{Imputation estimator} (Borusyak, Jaravel and Spiess 2024). See Table 4.
+\item
+  \textbf{Formal triple difference} (Ortiz-Villavicencio and Sant'Anna 2025). Not estimable on the present data (Section IV.A); the difference columns of Tables 3 and 5 give the ever- minus never-separated contrast.
+\end{itemize}
+
+\hypertarget{oa.a.3-anticipation-placebo-and-sensitivity-to-parallel-trends}{%
+\subsection{OA.A.3 Anticipation, placebo and sensitivity to parallel trends}\label{oa.a.3-anticipation-placebo-and-sensitivity-to-parallel-trends}}
+
+\begin{itemize}
+\item
+  \textbf{Anticipation} {[}specs 39, 39n{]}. Measuring effects relative to two years before PV gives −5.4 points for full-time work and +6.0 for non-participation among ever-separated women, so there is no sign that labour supply was already falling in the year before the report. For never-separated women the estimates remain close to zero.
+\item
+  \textbf{Placebo} {[}spec 40{]}. Pretending that PV occurred three years earlier, using only pre-PV years, gives no effect on full-time employment (−0.5 points, SE 2.5) but +4.6 points (SE 2.6, p = 0.07) for non-participation, consistent with the pre-PV drift in non-participation noted in Section V.A.
+\item
+  \textbf{Property-crime placebo} {[}spec 41{]}. Treating the first report of a property crime while partnered as the event gives no effect on full-time employment (−0.7, SE 2.4) or non-participation (+0.8, SE 2.2). An adverse event recorded in the same question, but one that should not change bargaining or safety within the couple, does not reproduce our results.
+\end{itemize}
+
+\hypertarget{oa.b-pre-trend-tests}{%
+\section{OA.B Pre-Trend Tests}\label{oa.b-pre-trend-tests}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Joint test of the event-study leads.} For each outcome we test that the four event-study leads (e = −5 to −2, relative to e = −1) are jointly zero. For ever-separated women the p-values are 0.71 (full-time employment), 0.16 (non-participation), 0.65 (hours), 0.81 (wages), 0.92 (household disposable income), 0.36 (transfers), 0.52 (mental health score) and 0.43 (poor mental health). For never-separated women they are 0.55, 0.15, 0.77, 0.14, 0.05, 0.02, 0.70 and 0.68: their household income was drifting down and their transfers up before PV, but their post-PV estimates are close to zero for every outcome. Event-study figures with wild-bootstrap uniform confidence bands are in es\_wboot\_*.svg.
+\end{itemize}
+
+\hypertarget{oa.c-domestic-and-non-domestic-violence}{%
+\section{OA.C Domestic and Non-Domestic Violence}\label{oa.c-domestic-and-non-domestic-violence}}
+
+Table OA2 \drafting{{[}to be added{]}} reports the implied effect of non-domestic violence, β\textsubscript{ND}, for assumed domestic shares among never-separated women between 0 and 0.5. \drafting{{[}Fill A4 from wald\_nd.dta and describe; apply the decomposition also to the imputation estimates.{]}} The equal-incidence assumption can be checked externally. For women of the same ages and years, the prevalence of physical partner abuse in the ALSWH, divided by the prevalence of PV in HILDA, gives an estimate of the domestic share of PV among young women that can be compared with the shares implied by our groups. \drafting{{[}Possible extension with Kristen Sobeck's ALSWH data.{]}}
+
+These calculations rest on the two assumptions in Section IV.D, and their direction is more robust than their magnitude. If ever-separated women are more exposed to non-domestic violence than never-separated women, the denominator of Equation 3 is overstated and the implied DV effects are too small. If PV is preceded by other forms of abuse that already depress outcomes in the pre-period, as the partnership-dated estimates suggest for household income and mental health, our estimates are further attenuated. Both considerations suggest that the estimates are, if anything, a lower bound on the cost of DV for women who leave violent relationships.
+
+\hypertarget{oa.d-additional-event-study-figures}{%
+\section{OA.D Additional Event-Study Figures}\label{oa.d-additional-event-study-figures}}
+
+\textbf{Figure OA1.} Effect of physical violence on not being in the labour force, by separation status
+
+\includegraphics[width=6.2in,height=3.72in]{media/image5.png}
+
+Notes: See Figure 1.
+
+\textbf{Figure OA2.} Effect of physical violence on household gross equivalised income (2022 A\$)
+
+\includegraphics[width=6.2in,height=3.72in]{media/image6.png}
+
+Notes: See Figure 1.
+
+\textbf{Figure OA3.} Effect of physical violence on weekly hours of work, by separation status
+
+\includegraphics[width=6.2in,height=3.72in]{media/image8.png}
+
+Notes: See Figure 1. Women not in paid work are assigned zero hours.
+
+\hypertarget{oa.e-definitions-reference-periods-and-dating-of-violence}{%
+\section{OA.E Definitions, Reference Periods and Dating of Violence}\label{oa.e-definitions-reference-periods-and-dating-of-violence}}
+
+\textbf{Table OA2.} Definitions, reference periods and dating rules
+
+{\small\setlength{\tabcolsep}{4pt}\setlength{\ycolw}{0.325\linewidth}
+\begin{longtable}[]{@{}LYY@{}}
+\toprule\noalign{}
+Item & HILDA source & Reference period / rule \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Physical violence & Self-completion life events: `Victim of physical violence (e.g., assault)' (levio) & Past 12 months; asked from wave 2 \\
+Quarter of violence & levioq1--levioq4 & 0--3, 4--6, 7--9, 10--12 months before interview; reported for 90\% of PV reports \\
+Partnered & Household roster (link\_partner) & Co-resident partner at this or the previous interview; female partners excluded \\
+Separation & Household roster & Partner at previous interview and none, or a different partner, now; widowhood excluded \\
+Month stopped living together & Person questionnaire, asked of those with a partner at the previous interview & Calendar month; dates 82\% of separations \\
+Month of marital separation & Person questionnaire & Calendar month; dates a further 2\% of separations \\
+Separation, cross-check & Self-completion life events: separation from spouse or long-term partner (lesep) & Past 12 months, by quarter \\
+Timing of violence relative to separation & Derived & Definitely before, definitely after, ambiguous (overlapping windows), unknown; missing timing never imputed. Of 165 women not living with the partner at first report: 24 before, 88 ambiguous, 43 after, 10 unknown \\
+Agreement of the two dating methods & Derived & Of 24 placed before by calendar month, 16 also earlier by quarter, 1 later; of 43 placed after, 22 also later, 1 earlier \\
+Employment status, usual weekly hours & Person questionnaire & At interview (current) \\
+Mental health (SF-36), general health, vitality & Self-completion questionnaire & Past four weeks \\
+Wages and salaries & wsfei / wsfes less salary sacrifice, via tax-benefit model & Previous financial year (1 July--30 June); reported directly as an annual total, not annualised \\
+Household gross and disposable income & hifefp, hifdip & Previous financial year \\
+Government transfers & bnfapt & Previous financial year \\
+Parenting Payment, child support & bnfpar \textgreater{} 0, oifchs \textgreater{} 0 & Any receipt in the previous financial year \\
+Income tax & tifefp − tifdip & Previous financial year \\
+Hourly wage & Current weekly gross wages (wscei) / current usual weekly hours & At interview; interview-quarter prices \\
+\end{longtable}
+}
+
+Notes: Counts from the December 2026 run on General Release 22 \drafting{{[}confirm after the final run{]}}. Financial-year items at wave t refer to the year ending 30 June of the interview year; most interviews take place between August and December, so at e = 0 these items largely overlap the 12 months covered by the violence question, while those at e = −1 end before it.
+
+\drafting{{[}Drafting notes below: delete before submission.{]}}
+
+\drafting{{[}Author note: estimates are from the December 2026 re-run on HILDA General Release 22 (waves 2--22). Still running when this draft was written, and marked in the text: B (robustness for household income) and A4 (heterogeneity for household income). The final version will be re-estimated on HILDA waves 1--25 once access is approved. Spec numbers in brackets refer to the `spec' column of sepchecks\_results.xlsx. Yellow bracketed text marks information that is missing or needs checking. Delete this note before submission.{]}}
+
+\hypertarget{unpublished-appendix-not-for-publication-honestdid-sensitivity-analysis}{%
+\section{Unpublished Appendix (Not for Publication): HonestDiD Sensitivity Analysis}\label{unpublished-appendix-not-for-publication-honestdid-sensitivity-analysis}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{HonestDiD} (Rambachan and Roth 2023). For full-time employment, the robust confidence interval for the average post-PV effect includes zero once post-PV violations of parallel trends are allowed to reach a quarter of the largest pre-PV violation (\(\bar{M}\) = 0.25), under every version we tried: the full pre-period, the pre-period restricted to e = −4 to −2, and with e = −5 and −4 binned. Under a smoothness restriction with M = 0 the interval runs from −15.3 to +2.2 points. In every case the robust intervals stay centred around −6 to −7 points. They widen because the pre-event coefficients are imprecisely estimated, not because the pre-trends point towards a spurious effect. Household disposable income is robust up to \(\bar{M}\) = 0.25, and transfers up to \(\bar{M}\) = 0.5 and to smoothness violations of up to a quarter of a standard error. Hours and wages break down below \(\bar{M}\) = 0.25. With about 345 treated women, both pre-trend tests and this sensitivity analysis have little power (Roth 2022). We therefore rely on the event-study figures, the placebo tests, the imputation estimates and the null never-separated estimates as the main evidence for parallel trends, and report the HonestDiD results here.
+\end{itemize}
+
+\hypertarget{drafting-appendix-a-tables-to-be-filled-from-the-re-run}{%
+\section{Drafting Appendix A: Tables to Be Filled from the Re-run}\label{drafting-appendix-a-tables-to-be-filled-from-the-re-run}}
+
+\begin{itemize}
+\item
+  \textbf{Table A1.} Sample construction (table\_samplecounts.xlsx).
+\item
+  \textbf{Table A2.} Pre-event characteristics of treated and control women by group, unweighted and reweighted (table\_descriptives.xlsx; balance check in the log).
+\item
+  \textbf{Table A3.} Robustness: five-year average effects, pre-trend p-values, numbers treated and MDEs by specification (sepchecks\_results.xlsx).
+\item
+  \textbf{Table A4.} Wald decomposition: β\textsubscript{DV} with raw and reweighted never-separated estimates; β\textsubscript{ND} by assumed domestic share (wald\textsubscript{dv}.xlsx, wald\textsubscript{nd}.xlsx).
+\item
+  \textbf{Table A5.} Attrition: effect of PV on leaving the survey (attrition.rtf).
+\item
+  \textbf{Figure A3.} Partnership-dated event studies for household income, wages and mental health (cohab\_results\textsubscript{C}.xlsx).
+\item
+  \textbf{Unpublished appendix.} HonestDiD sensitivity plots (honestdid\_*.svg): relative magnitudes, restricted pre-period, binned pre-period and smoothness.
+\end{itemize}
+
+\hypertarget{drafting-appendix-b-inconsistencies-found-across-the-source-files}{%
+\section{Drafting Appendix B: Inconsistencies Found Across the Source Files}\label{drafting-appendix-b-inconsistencies-found-across-the-source-files}}
+
+The following need to be resolved before submission. Each is also flagged in the text.
+
+\begin{itemize}
+\item
+  \textbf{Table 3 column headings.} In both the July 2024 note and slide 19, the column with significant effects is headed `No' (never separated), while the text says these are the ever-separated results.
+\item
+  \textbf{Full-time employment estimate.} Reported as −0.055 (Table 2), −5.2 points (`Table 1' in the text) and −0.0523 (footnote).
+\item
+  \textbf{Base for the 18\% decline.} The text says `30.5\% of these women were in employment'; 0.055/0.305 = 18\% only if 30.5\% is the full-time employment rate.
+\item
+  \textbf{Domestic share of PV.} 76.5\% and a factor of 1.3 in the July note; `around 80\%' on slide 23; 1.25 used as a conservative rule of thumb.
+\item
+  \textbf{Matching variables.} Slides include cumulative partner history; the July note does not.
+\item
+  \textbf{Age at which the violence question is asked.} 15 in the July note; 16+ on slide 8.
+\item
+  \textbf{Reference period.} Slides say t = −1; the July note says the comparison is with `the previous 4 periods'.
+\item
+  \textbf{p-value in Table 1.} The table reports p \textless{} 0.001; the text says `p-value 0.001'.
+\item
+  \textbf{Slide 10--11 typo.} The count for 3 waves among ever-separated women reads `K'; the note gives 54.
+\item
+  \textbf{Adams et al.~(2024).} Dated 2023 on slide 7. The slide's summary (employment −4\%, earnings −5 to −6\%, more disability insurance claims) does not match the published paper: −4\% and −6\% are their descriptive falls in the year after cohabitation, their matched estimates are −6.7 points and −12\%, and the paper does not report disability insurance effects; the disability insurance result appears to come from Bhuller et al.~(2024), as summarised in Sobeck (2024). Corrected in the text.
+\end{itemize}
+
+\end{document}

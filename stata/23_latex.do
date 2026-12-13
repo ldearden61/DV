@@ -1,0 +1,97 @@
+********************************************************************************
+* 23_latex.do (13 Dec 2026). LaTeX version of the paper. The master copy is paper.tex in the GitHub repository
+* ldearden61/dv, edited on Overleaf. This do-file:
+*  (1) writes numbers.tex (every estimate quoted in the paper) from Reports\numbers.csv into the local clone of the
+*      repository, so the numbers in paper.tex update when Overleaf pulls the new file;
+*  (2) builds a Word version: it fills the numbers into a copy of paper.tex and converts it with Pandoc.
+* Run after 5_final.do (which writes numbers.csv). Then commit and push numbers.tex with GitHub Desktop, and pull on
+* Overleaf (Menu > GitHub > Pull GitHub changes into Overleaf). Never put HILDA data in the repository.
+********************************************************************************
+local reports "C:\Users\lorraine_d\Dropbox\HILDA\Reports"
+local repo    "C:\Users\lorraine_d\Dropbox\HILDA\dv"
+local paper   "C:\Users\lorraine_d\Dropbox\HILDA\Paper"
+local pandoc  "C:\Program Files\Pandoc\pandoc.exe"
+local out     "PV_paper_latex.docx"
+
+capture confirm file "`repo'\paper.tex"
+if _rc {
+	display as error "paper.tex not found in `repo': clone the dv repository there first (see README.md)."
+	exit 601
+}
+capture log close latexbuild
+log using "`paper'\latex_build.log", replace text name(latexbuild)
+
+* ---- (1) numbers.tex
+import delimited using "`reports'\numbers.csv", varnames(1) stringcols(_all) encoding("utf-8") bindquote(strict) clear
+keep key formatted est sefmt
+foreach v in formatted est sefmt {
+	replace `v' = "" if `v' == "."
+	replace `v' = usubinstr(`v', "%", "\%", .)
+	replace `v' = usubinstr(`v', "&", "\&", .)
+}
+replace est = formatted if est == ""
+gen abs = est
+replace abs = usubstr(abs, 2, .) if inlist(usubstr(abs, 1, 1), "−", "-")
+
+mata:
+void writenums(string scalar fn)
+{
+	string colvector k, f, e, s, a
+	real scalar fh, i
+	k = st_sdata(., "key"); f = st_sdata(., "formatted"); e = st_sdata(., "est")
+	s = st_sdata(., "sefmt"); a = st_sdata(., "abs")
+	_unlink(fn)
+	fh = fopen(fn, "w")
+	fput(fh, "% numbers.tex: written by Stata (Dofiles\23_latex.do) from Reports\numbers.csv. Do not edit by hand.")
+	for (i = 1; i <= rows(k); i++) {
+		fput(fh, "\setval{" + k[i] + "}{" + f[i] + "}")
+		fput(fh, "\setval{" + k[i] + ":est}{" + e[i] + "}")
+		fput(fh, "\setval{" + k[i] + ":se}{" + s[i] + "}")
+		fput(fh, "\setval{" + k[i] + ":abs}{" + a[i] + "}")
+	}
+	fclose(fh)
+}
+
+void filltex(string scalar texin, string scalar texout)
+{
+	string colvector k, f, e, s, a, L
+	string scalar t
+	real scalar fh, i, n, left
+	k = st_sdata(., "key"); f = st_sdata(., "formatted"); e = st_sdata(., "est")
+	s = st_sdata(., "sefmt"); a = st_sdata(., "abs")
+	L = cat(texin)
+	t = invtokens(L', char(10))
+	for (i = 1; i <= rows(k); i++) {
+		t = subinstr(t, "\val{" + k[i] + "}", f[i])
+		t = subinstr(t, "\val{" + k[i] + ":est}", e[i])
+		t = subinstr(t, "\val{" + k[i] + ":se}", s[i])
+		t = subinstr(t, "\val{" + k[i] + ":abs}", a[i])
+	}
+	t = subinstr(t, "\input{numbers.tex}", "")
+	t = subinstr(t, "\drafting{", "\emph{")
+	for (n = 1; n <= 9; n++) t = subinstr(t, "{@{}L" + "Y"*n + "@{}}", "{@{}l" + "c"*n + "@{}}")
+	left = (strlen(t) - strlen(subinstr(t, "\val{", ""))) / 5 - 2
+	if (left > 0) printf("{err}%f numbers in paper.tex have no value in numbers.csv (they will show as \val{...}).\n", left)
+	_unlink(texout)
+	fh = fopen(texout, "w")
+	fwrite(fh, t)
+	fclose(fh)
+}
+end
+
+mata: writenums("`repo'\numbers.tex")
+display as result "Written: `repo'\numbers.tex (" _N " estimates)"
+
+* ---- (2) Word version via Pandoc
+capture mkdir "`repo'\build"
+mata: filltex("`repo'\paper.tex", "`repo'\build\paper_filled.tex")
+tempname bf
+file open `bf' using "`paper'\build_latex_word.bat", write replace
+file write `bf' `"cd /d "`repo'""' _n
+file write `bf' `""`pandoc'" build\paper_filled.tex -o "`paper'\\`out'" --reference-doc=word\reference.docx --resource-path=."' _n
+file close `bf'
+shell "`paper'\build_latex_word.bat"
+capture confirm file "`paper'\\`out'"
+if _rc display as error "Pandoc did not write `out': run build_latex_word.bat in a Command Prompt to see the message."
+else  display as result "Written: `paper'\\`out'"
+log close latexbuild

@@ -1,0 +1,15 @@
+# Never commit HILDA data or Stata outputs
+*.dta
+*.csv
+*.log
+*.xlsx
+*.smcl
+build/
+# LaTeX build files
+*.aux
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.pdf
