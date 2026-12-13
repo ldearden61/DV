@@ -30,8 +30,23 @@ log using "`paper'\latex_build.log", replace text name(latexbuild)
 
 * ---- (1) numbers.tex
 import delimited using "`reports'\numbers.csv", varnames(1) stringcols(_all) encoding("utf-8") bindquote(strict) clear
-keep key formatted est sefmt
-foreach v in formatted est sefmt {
+gen pfmt = ""
+replace pfmt = "< 0.001" if real(p) < 0.001 & sefmt != "" & sefmt != "."
+replace pfmt = "= " + strofreal(real(p), "%5.3f") if real(p) >= 0.001 & real(p) < . & sefmt != "" & sefmt != "."
+keep key formatted est sefmt pfmt
+* Numbers that are not in numbers.csv (event studies, imputation, partnership-dated, Tables 1-2, Wald, sample counts)
+capture confirm file "`reports'\numbers_extra.csv"
+if !_rc {
+	tempfile main
+	save `main'
+	import delimited using "`reports'\numbers_extra.csv", varnames(1) stringcols(_all) encoding("utf-8") bindquote(strict) clear
+	rename p pfmt
+	keep key formatted est sefmt pfmt
+	append using `main'
+	duplicates drop key, force
+}
+else display as error "Reports\numbers_extra.csv not found: the event-study, imputation and descriptive numbers will show as ??key."
+foreach v in formatted est sefmt pfmt {
 	replace `v' = "" if `v' == "."
 	replace `v' = usubinstr(`v', "%", "\%", .)
 	replace `v' = usubinstr(`v', "&", "\&", .)
@@ -43,29 +58,30 @@ replace abs = usubstr(abs, 2, .) if inlist(usubstr(abs, 1, 1), "−", "-")
 mata:
 void writenums(string scalar fn)
 {
-	string colvector k, f, e, s, a
+	string colvector k, f, e, s, a, p
 	real scalar fh, i
 	k = st_sdata(., "key"); f = st_sdata(., "formatted"); e = st_sdata(., "est")
-	s = st_sdata(., "sefmt"); a = st_sdata(., "abs")
+	s = st_sdata(., "sefmt"); a = st_sdata(., "abs"); p = st_sdata(., "pfmt")
 	_unlink(fn)
 	fh = fopen(fn, "w")
-	fput(fh, "% numbers.tex: written by Stata (Dofiles\23_latex.do) from Reports\numbers.csv. Do not edit by hand.")
+	fput(fh, "% numbers.tex: written by Stata (Dofiles\23_latex.do) from Reports\numbers.csv and numbers_extra.csv. Do not edit by hand.")
 	for (i = 1; i <= rows(k); i++) {
 		fput(fh, "\setval{" + k[i] + "}{" + f[i] + "}")
 		fput(fh, "\setval{" + k[i] + ":est}{" + e[i] + "}")
 		fput(fh, "\setval{" + k[i] + ":se}{" + s[i] + "}")
 		fput(fh, "\setval{" + k[i] + ":abs}{" + a[i] + "}")
+		fput(fh, "\setval{" + k[i] + ":p}{" + p[i] + "}")
 	}
 	fclose(fh)
 }
 
 void filltex(string scalar texin, string scalar texout)
 {
-	string colvector k, f, e, s, a, L
+	string colvector k, f, e, s, a, p, L
 	string scalar t
 	real scalar fh, i, n, left
 	k = st_sdata(., "key"); f = st_sdata(., "formatted"); e = st_sdata(., "est")
-	s = st_sdata(., "sefmt"); a = st_sdata(., "abs")
+	s = st_sdata(., "sefmt"); a = st_sdata(., "abs"); p = st_sdata(., "pfmt")
 	L = cat(texin)
 	t = invtokens(L', char(10))
 	for (i = 1; i <= rows(k); i++) {
@@ -73,6 +89,7 @@ void filltex(string scalar texin, string scalar texout)
 		t = subinstr(t, "\val{" + k[i] + ":est}", e[i])
 		t = subinstr(t, "\val{" + k[i] + ":se}", s[i])
 		t = subinstr(t, "\val{" + k[i] + ":abs}", a[i])
+		t = subinstr(t, "\val{" + k[i] + ":p}", p[i])
 	}
 	t = subinstr(t, "\input{numbers.tex}", "")
 	t = subinstr(t, "\drafting{", "\emph{")
