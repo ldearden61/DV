@@ -1365,9 +1365,9 @@ display as text "Balance before PV, treated women, unweighted then reweighted (e
 tabstat age belowy11 $childvar ftemp nilf if lastpre == 1, by(everS) statistics(mean) nototal
 tabstat age belowy11 $childvar ftemp nilf if lastpre == 1 [aw = w_rw], by(everS) statistics(mean) nototal
 
-capture confirm variable mean_hhwtsc
-if !_rc bys id: egen w_hilda = mean(mean_hhwtsc)
-else    bys id: egen w_hilda = mean(hhwtsc)
+* 13 Dec 2026: mean_hhwtsc is never created (its code is commented out above), so the SCQ cross-section weight
+* hhwtsc is averaged directly, over the years in which it is positive (zero = no SCQ in that wave).
+bys id: egen w_hilda = mean(cond(hhwtsc > 0, hhwtsc, .))
 replace w_hilda = . if w_hilda <= 0
 
 * Shares of each population ever reporting PV while partnered (p_s, p_n in the paper)
