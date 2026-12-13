@@ -75,11 +75,11 @@ void writenums(string scalar fn)
 	fclose(fh)
 }
 
-void filltex(string scalar texin, string scalar texout)
+void filltex(string scalar texin, string scalar texout, string scalar repo)
 {
 	string colvector k, f, e, s, a, p, L
-	string scalar t
-	real scalar fh, i, n, left
+	string scalar t, full, nm, fb, rep, rest
+	real scalar fh, i, n, left, pos, q1, q2
 	k = st_sdata(., "key"); f = st_sdata(., "formatted"); e = st_sdata(., "est")
 	s = st_sdata(., "sefmt"); a = st_sdata(., "abs"); p = st_sdata(., "pfmt")
 	L = cat(texin)
@@ -92,6 +92,19 @@ void filltex(string scalar texin, string scalar texout)
 		t = subinstr(t, "\val{" + k[i] + ":p}", p[i])
 	}
 	t = subinstr(t, "\input{numbers.tex}", "")
+	* event-study figures: \esfig{name}{fallback} -> the new figure if it exists, else the older image
+	while ((pos = strpos(t, "\esfig{")) > 0) {
+		rest = substr(t, pos + 7, .)
+		q1 = strpos(rest, "}{")
+		nm = substr(rest, 1, q1 - 1)
+		rest = substr(rest, q1 + 2, .)
+		q2 = strpos(rest, "}")
+		fb = substr(rest, 1, q2 - 1)
+		full = "\esfig{" + nm + "}{" + fb + "}"
+		if (fileexists(repo + "/figures/" + nm + ".png")) rep = "\includegraphics[width=6.2in]{figures/" + nm + ".png}"
+		else rep = "\includegraphics[width=6.2in,height=3.72in]{" + fb + "}"
+		t = subinstr(t, full, rep)
+	}
 	t = subinstr(t, "\drafting{", "\emph{")
 	for (n = 1; n <= 9; n++) t = subinstr(t, "{@{}L" + "Y"*n + "@{}}", "{@{}l" + "c"*n + "@{}}")
 	left = (strlen(t) - strlen(subinstr(t, "\val{", ""))) / 5 - 2
@@ -108,7 +121,7 @@ display as result "Written: `repo'\numbers.tex (" _N " estimates)"
 
 * ---- (2) Word version via Pandoc
 capture mkdir "`repo'\build"
-mata: filltex("`repo'\paper.tex", "`repo'\build\paper_filled.tex")
+mata: filltex("`repo'\paper.tex", "`repo'\build\paper_filled.tex", "`repo'")
 tempname bf
 file open `bf' using "`paper'\build_latex_word.bat", write replace
 file write `bf' `"cd /d "`repo'""' _n

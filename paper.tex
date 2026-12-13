@@ -93,6 +93,8 @@
 \newcolumntype{Y}{>{\centering\arraybackslash}p{\ycolw}}
 % Drafting notes (remove before submission). To hide them all, use the second line instead.
 \newcommand{\drafting}[1]{{\color{orange}#1}}
+% Event-study figures: figures/<name>.png, written by Dofiles\5_part11c_figures.do; the older image is used until it exists.
+\newcommand{\esfig}[2]{\IfFileExists{figures/#1.png}{\includegraphics[width=6.2in]{figures/#1.png}}{\includegraphics[width=6.2in,height=3.72in]{#2}}}
 %\renewcommand{\drafting}[1]{}
 % Unicode characters used in the text (pdfLaTeX)
 \ifPDFTeX
@@ -206,7 +208,7 @@ Our event is the first wave in which a woman reports PV while partnered. A woman
 
 Our sample consists of women aged 15 to 65 who are observed living with a partner in at least one wave. The lower bound reflects the age at which the violence question is asked; the upper bound restricts attention to women of working age. We then split this sample into two mutually exclusive groups that we observe over up to 22 years: \emph{ever-separated} women, who separate from a partner in at least one wave, and \emph{never-separated} women, who do not. Separation is identified from the household roster: a woman separates in a wave if she had a co-resident partner at the previous interview and either has none or has a different partner at the current one (widowhood is excluded). A woman is classed as ever-separated if this occurs in any wave, whether before or after her first report of PV. \drafting{{[}Code check: this matches the July 2024 do-file. Because the split uses the whole panel, it conditions on a possibly post-treatment event; see Section IV.C.{]}} Our treatment is the first wave in which a woman reports PV while partnered. Of ever-separated women, \val{sc_sep_pvshare}\% report PV while partnered at some point, against \val{sc_nosep_pvshare}\% of never-separated women. After restricting treated women to the event window (up to five years before and four years after first PV), the estimation sample contains \val{sc_sep_tr} treated and \val{sc_sep_ctrl} never-treated ever-separated women, and \val{sc_nosep_tr} treated and \val{sc_nosep_ctrl} never-treated never-separated women. Appendix Table A1 shows how this sample is reached. \drafting{{[}Fill A1 from table\_samplecounts.xlsx.{]}} We also check whether reporting PV predicts leaving the survey; differential attrition of women who experience violence would bias the post-event estimates. Women who report PV are more likely to leave the survey in the following wave. Reporting PV raises the probability of leaving by \drafting{{[}x{]}} percentage points among ever-separated women and \drafting{{[}y{]}} points among never-separated women (average marginal effects from a logit, with a linear probability model as a check). Because the rise is similar in the two groups, it largely cancels in the comparison between them, but post-event estimates within each group rest on women who remain in the panel. \drafting{{[}Fill from attrition.rtf in the final run; the earlier logit coefficients were 0.46 and 0.44, both p ≈ 0.02.{]}}
 
-Table 1 shows the number of waves in which women in each group report PV. Of the \val{t1u_all_N} ever-partnered women in Table 1, \val{t1u_s_N} (\val{t1_s_wshare}\%, weighted) ever separate. Among them, \val{t1_s_any}\% report PV in at least one wave, compared with \val{t1_n_any}\% of never-separated women; the difference is highly significant (\emph{p} \val{t1_test}). Ever-separated women are also far more likely to report PV repeatedly: \val{t1_s_two}\% report it in two or more waves, against \val{t1_n_two}\% of never-separated women. \drafting{{[}Table 1 counts \val{t1u_all_N} women (table1\_p.xlsx), but the estimation sample has \val{sc_partnered} ever-partnered women (samplecounts.xlsx): check the sample used in 6.paper\_tables\_v2.do.{]}} \drafting{{[}Check: the 23.8\% includes PV at any time, not only while partnered; give the share whose first PV occurs while partnered, which is the treatment used in estimation.{]}}
+Table 1 shows the number of waves in which women in each group report PV. Of the \val{t1u_all_N} ever-partnered women in Table 1, \val{t1u_s_N} (\val{t1_s_wshare}\%, weighted) ever separate. Among them, \val{t1_s_any}\% report PV in at least one wave, compared with \val{t1_n_any}\% of never-separated women; the difference is highly significant (\emph{p} \val{t1_test}). Ever-separated women are also far more likely to report PV repeatedly: \val{t1_s_two}\% report it in two or more waves, against \val{t1_n_two}\% of never-separated women. \drafting{{[}Check: the 23.8\% includes PV at any time, not only while partnered; give the share whose first PV occurs while partnered, which is the treatment used in estimation.{]}}
 
 \textbf{Table 1.} Number of waves in which an ever-partnered woman reports physical violence, by separation status
 
@@ -322,7 +324,7 @@ Our parameter of interest is the effect of DV on women's economic outcomes. We o
 \hypertarget{b.-estimation-and-timing}{%
 \subsection{B. Estimation and Timing}\label{b.-estimation-and-timing}}
 
-Because first reports of PV occur in different years, we use the staggered DiD estimator of Callaway and Sant'Anna (2021), which avoids the biases of two-way fixed effects when effects vary across cohorts and over time (Roth et al.~2023). For each cohort of women first reporting PV while partnered in year \emph{g} (2003 to 2021) and each later year \emph{t}, it estimates a group-time effect, ATT(\emph{g}, \emph{t}), by comparing the change in outcomes between \emph{g} − 1 and \emph{t} for that cohort with the change for comparison women in the same population who never report PV while partnered; not-yet-treated women are an alternative comparison group. Covariates measured before the event (age and its square, state, having left school at Year 11 or below, and having a child aged 0--14) enter through the doubly robust estimator of Sant'Anna and Zhao (2020). We aggregate the group-time effects into event-time effects θ(\emph{e}) for \emph{e} = −5, \ldots, 4 and into a single average over \emph{e} = 0, \ldots, 4, weighted by cohort size, which we call the five-year average effect. Every estimate uses a universal base period, \emph{e} = −1, so that pre- and post-event coefficients are measured against the same year; this leaves the post-event effects unchanged. Standard errors are clustered by woman. As a complement, we report the imputation estimator of Borusyak, Jaravel and Spiess (2024), which is more efficient when, as here, treated samples are small. \drafting{{[}Final run: all estimates now use long2; figures to be replaced by es\_long2\_*.svg.{]}}
+Because first reports of PV occur in different years, we use the staggered DiD estimator of Callaway and Sant'Anna (2021), which avoids the biases of two-way fixed effects when effects vary across cohorts and over time (Roth et al.~2023). For each cohort of women first reporting PV while partnered in year \emph{g} (2003 to 2021) and each later year \emph{t}, it estimates a group-time effect, ATT(\emph{g}, \emph{t}), by comparing the change in outcomes between \emph{g} − 1 and \emph{t} for that cohort with the change for comparison women in the same population who never report PV while partnered; not-yet-treated women are an alternative comparison group. Covariates measured before the event (age and its square, state, having left school at Year 11 or below, and having a child aged 0--14) enter through the doubly robust estimator of Sant'Anna and Zhao (2020). We aggregate the group-time effects into event-time effects θ(\emph{e}) for \emph{e} = −5, \ldots, 4 and into a single average over \emph{e} = 0, \ldots, 4, weighted by cohort size, which we call the five-year average effect. Every estimate uses a universal base period, \emph{e} = −1, so that pre- and post-event coefficients are measured against the same year; this leaves the post-event effects unchanged. Standard errors are clustered by woman. As a complement, we report the imputation estimator of Borusyak, Jaravel and Spiess (2024), which is more efficient when, as here, treated samples are small. 
 
 \textbf{Timing.} Event time \emph{e} = 0 is the first interview at which a woman reports PV, so the violence occurred in the 12 months before that interview. Outcomes measured at the interview, namely employment status, hours and current benefit receipt, and mental health, which refers to the past four weeks, are therefore measured after the violence. Income, transfers and taxes refer to the previous financial year. Because most interviews take place between August and December, at \emph{e} = 0 these largely overlap the 12 months covered by the violence question and so partly pre-date the violence; the \emph{e} = 0 estimate understates the immediate effect, and part of the apparent growth in income losses is mechanical. The base year is unaffected: the financial year measured at \emph{e} = −1 ends before the violence window begins. For these outcomes we therefore also report the average over \emph{e} = 1, \ldots, 4, which is measured entirely after the violence. \drafting{{[}Add the {[}e1-4{]} rows from the final run.{]}}
 
@@ -390,11 +392,11 @@ Comparison women & \val{sc_sep_ctrl} & \val{sc_nosep_ctrl} & \\
 
 Notes: Callaway--Sant'Anna doubly robust estimates, never-treated women in the same group as controls; simple aggregate of post-event group-time effects over e = 0,\ldots,4. Status outcomes in percentage points. Standard errors, clustered by woman, in parentheses. The difference column treats the two estimates as independent: every woman belongs to exactly one group. Because two women in the same household can fall in different groups, we also check standard errors clustered by household. \drafting{{[}Final version: report the household-clustered check from the waves 1--25 run, including the number of households with women in both groups.{]}} * p \textless{} 0.10, ** p \textless{} 0.05, *** p \textless{} 0.01.
 
-Figure 1, and Online Appendix Figures OA1 and OA3 for non-participation and hours, show the event-study estimates, with every coefficient measured relative to the year before PV (a universal base period). For ever-separated women, the pre-event coefficients for full-time employment are small and insignificant (\val{es_s_ftemp_m5:est}, \val{es_s_ftemp_m4:est}, \val{es_s_ftemp_m3:est} and \val{es_s_ftemp_m2:est} points at e = −5 to −2; average \val{es_s_ftemp_pre:est}; joint test of the four leads p \val{es_s_ftemp_pjeq}). The effects emerge at the time of the event and do not fade: full-time employment is lower in every post-event year (\val{es_s_ftemp_p0:est}, \val{es_s_ftemp_p1:est}, \val{es_s_ftemp_p2:est}, \val{es_s_ftemp_p3:est} and \val{es_s_ftemp_p4:est} points at e = 0 to 4; average \val{es_s_ftemp_post:est}, p \val{es_s_ftemp_post:p}), and the effects at e = 3 and 4 are larger than at e = 0. Hours follow the same pattern (post-event average \val{es_s_hrs_post:est}, p \val{es_s_hrs_post:p}; leads jointly p \val{es_s_hrs_pjeq}). Non-participation rises at once (\val{es_s_nilf_p0:est} and \val{es_s_nilf_p1:est} points at e = 0 and 1, then \val{es_s_nilf_p2:est}, \val{es_s_nilf_p3:est} and \val{es_s_nilf_p4:est}; average \val{es_s_nilf_post:est}, p \val{es_s_nilf_post:p}), but its pre-event coefficients (\val{es_s_nilf_m5:est}, \val{es_s_nilf_m4:est}, \val{es_s_nilf_m3:est}, \val{es_s_nilf_m2:est}; leads jointly p \val{es_s_nilf_pjeq}) show an upward drift before the violence, and the placebo test in Section VI.A gives a marginally significant effect (\val{s40_nilf:est}, p \val{s40_nilf:p}). We therefore regard the rise in non-participation as an immediate response whose size is less certain than the fall in full-time work. For never-separated women, the post-event coefficients are close to zero and insignificant. \drafting{{[}Replace Figures 1--4 and OA1--OA4 with the universal-base versions from the December run (es\_long2\_*.svg).{]}} We test parallel trends with a joint Wald test that the four event-study leads (e = −5 to −2, each relative to e = −1) are zero. With 19 cohorts and few treated women in each, a test of every pre-event group-time effect separately would have over 70 degrees of freedom and be dominated by noise in small cells; the four-lead test aggregates across cohorts first. For ever-separated women it does not reject for any outcome: p \val{es_s_ftemp_pjeq} for full-time employment, \val{es_s_nilf_pj} for non-participation, \val{es_s_hrs_pj} for hours, \val{es_s_r_wage_pj} for wages, \val{es_s_r_hifdip_eq_pj} for household disposable income, \val{es_s_r_bnfapt_pj} for transfers and \val{es_s_ghmh_pj} for mental health (Online Appendix OA.B).
+Figure 1, and Online Appendix Figures OA1 and OA3 for non-participation and hours, show the event-study estimates, with every coefficient measured relative to the year before PV (a universal base period). For ever-separated women, the pre-event coefficients for full-time employment are small and insignificant (\val{es_s_ftemp_m5:est}, \val{es_s_ftemp_m4:est}, \val{es_s_ftemp_m3:est} and \val{es_s_ftemp_m2:est} points at e = −5 to −2; average \val{es_s_ftemp_pre:est}; joint test of the four leads p \val{es_s_ftemp_pjeq}). The effects emerge at the time of the event and do not fade: full-time employment is lower in every post-event year (\val{es_s_ftemp_p0:est}, \val{es_s_ftemp_p1:est}, \val{es_s_ftemp_p2:est}, \val{es_s_ftemp_p3:est} and \val{es_s_ftemp_p4:est} points at e = 0 to 4; average \val{es_s_ftemp_post:est}, p \val{es_s_ftemp_post:p}), and the effects at e = 3 and 4 are larger than at e = 0. Hours follow the same pattern (post-event average \val{es_s_hrs_post:est}, p \val{es_s_hrs_post:p}; leads jointly p \val{es_s_hrs_pjeq}). Non-participation rises at once (\val{es_s_nilf_p0:est} and \val{es_s_nilf_p1:est} points at e = 0 and 1, then \val{es_s_nilf_p2:est}, \val{es_s_nilf_p3:est} and \val{es_s_nilf_p4:est}; average \val{es_s_nilf_post:est}, p \val{es_s_nilf_post:p}), but its pre-event coefficients (\val{es_s_nilf_m5:est}, \val{es_s_nilf_m4:est}, \val{es_s_nilf_m3:est}, \val{es_s_nilf_m2:est}; leads jointly p \val{es_s_nilf_pjeq}) show an upward drift before the violence, and the placebo test in Section VI.A gives a marginally significant effect (\val{s40_nilf:est}, p \val{s40_nilf:p}). We therefore regard the rise in non-participation as an immediate response whose size is less certain than the fall in full-time work. For never-separated women, the post-event coefficients are close to zero and insignificant.  We test parallel trends with a joint Wald test that the four event-study leads (e = −5 to −2, each relative to e = −1) are zero. With 19 cohorts and few treated women in each, a test of every pre-event group-time effect separately would have over 70 degrees of freedom and be dominated by noise in small cells; the four-lead test aggregates across cohorts first. For ever-separated women it does not reject for any outcome: p \val{es_s_ftemp_pjeq} for full-time employment, \val{es_s_nilf_pj} for non-participation, \val{es_s_hrs_pj} for hours, \val{es_s_r_wage_pj} for wages, \val{es_s_r_hifdip_eq_pj} for household disposable income, \val{es_s_r_bnfapt_pj} for transfers and \val{es_s_ghmh_pj} for mental health (Online Appendix OA.B).
 
 \textbf{Figure 1.} Effect of physical violence on full-time employment, by separation status
 
-\includegraphics[width=6.2in,height=3.72in]{media/image1.png}
+\esfig{es_ftemp}{media/image1.png}
 
 Notes: Event-study estimates θ(e) with 95\% confidence intervals. e = 0 is the first year after PV is reported. \drafting{{[}State whether intervals are pointwise or uniform.{]}}
 
@@ -465,19 +467,19 @@ The event-study estimates show distinct dynamics across outcomes. Because income
 
 \textbf{Figure 2.} Effect of physical violence on income from wages and salaries (2022 A\$)
 
-\includegraphics[width=6.2in,height=3.72in]{media/image2.png}
+\esfig{es_r_wage}{media/image2.png}
 
 Notes: See Figure 1.
 
 \textbf{Figure 3.} Effect of physical violence on household disposable equivalised income (2022 A\$)
 
-\includegraphics[width=6.2in,height=3.72in]{media/image3.png}
+\esfig{es_r_hifdip_eq}{media/image3.png}
 
 Notes: See Figure 1.
 
 \textbf{Figure 4.} Effect of physical violence on government benefit transfers (2022 A\$)
 
-\includegraphics[width=6.2in,height=3.72in]{media/image4.png}
+\esfig{es_r_bnfapt}{media/image4.png}
 
 Notes: See Figure 1.
 
@@ -816,19 +818,19 @@ These calculations rest on the two assumptions in Section IV.D, and their direct
 
 \textbf{Figure OA1.} Effect of physical violence on not being in the labour force, by separation status
 
-\includegraphics[width=6.2in,height=3.72in]{media/image5.png}
+\esfig{es_nilf}{media/image5.png}
 
 Notes: See Figure 1.
 
 \textbf{Figure OA2.} Effect of physical violence on household gross equivalised income (2022 A\$)
 
-\includegraphics[width=6.2in,height=3.72in]{media/image6.png}
+\esfig{es_r_hifefp_eq}{media/image6.png}
 
 Notes: See Figure 1.
 
 \textbf{Figure OA3.} Effect of physical violence on weekly hours of work, by separation status
 
-\includegraphics[width=6.2in,height=3.72in]{media/image8.png}
+\esfig{es_hrs}{media/image8.png}
 
 Notes: See Figure 1. Women not in paid work are assigned zero hours.
 
