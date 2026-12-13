@@ -464,6 +464,24 @@ nxtxt wald_pct_max_noft `=string(r(max), "%4.0f")'
 quietly summarize b_dv_n if outcome == "r_netcontrib"
 local dv_net = r(mean)
 
+* Implied effect of non-domestic violence (Table OA2): keys wnd_<n|nrw>_<outcome>_<100*s_n>, and the implied
+* domestic share among ever-separated women wnd_ss_<100*s_n>
+preserve
+capture use wald_nd, clear
+if !_rc & _N > 0 {
+	gen int snk = round(100 * s_n)
+	forvalues i = 1/`=_N' {
+		if inlist(outcome[`i'], "ftemp", "nilf", "hrs", "r_wage", "r_hifdip_eq", "r_bnfapt") & se_nd[`i'] > 0 & se_nd[`i'] < . {
+			nxadd wnd_`=never_est[`i']'_`=outcome[`i']'_`=snk[`i']' `=b_nd[`i']' `=se_nd[`i']' `=outcome[`i']'
+		}
+	}
+	bys snk: keep if _n == 1
+	forvalues i = 1/`=_N' {
+		nxtxt wnd_ss_`=snk[`i']' `=string(s_s[`i'], "%4.2f")'
+	}
+}
+restore
+
 * ---------------- derived from the main estimates ----------------
 use sepchecks_results, clear
 drop if strpos(spec, "[e1-4]") > 0
