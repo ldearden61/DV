@@ -92,7 +92,7 @@ void filltex(string scalar texin, string scalar texout, string scalar repo)
 		t = subinstr(t, "\val{" + k[i] + ":p}", p[i])
 	}
 	t = subinstr(t, "\input{numbers.tex}", "")
-	* event-study figures: \esfig{name}{fallback} -> the new figure if it exists, else the older image
+	// event-study figures: \esfig{name}{fallback} -> the new figure if it exists, else the older image
 	while ((pos = strpos(t, "\esfig{")) > 0) {
 		rest = substr(t, pos + 7, .)
 		q1 = strpos(rest, "}{")
@@ -106,6 +106,8 @@ void filltex(string scalar texin, string scalar texout, string scalar repo)
 		t = subinstr(t, full, rep)
 	}
 	t = subinstr(t, "\drafting{", "\emph{")
+	// references: pandoc --citeproc puts the list where the refs anchor is
+	t = subinstr(t, "\bibliography{refs}", "\hypertarget{refs}{}")
 	for (n = 1; n <= 9; n++) t = subinstr(t, "{@{}L" + "Y"*n + "@{}}", "{@{}l" + "c"*n + "@{}}")
 	left = (strlen(t) - strlen(subinstr(t, "\val{", ""))) / 5 - 2
 	if (left > 0) printf("{err}%f numbers in paper.tex have no value in numbers.csv (they will show as \val{...}).\n", left)
@@ -125,7 +127,10 @@ mata: filltex("`repo'\paper.tex", "`repo'\build\paper_filled.tex", "`repo'")
 tempname bf
 file open `bf' using "`paper'\build_latex_word.bat", write replace
 file write `bf' `"cd /d "`repo'""' _n
-file write `bf' `""`pandoc'" build\paper_filled.tex -o "`paper'\\`out'" --reference-doc=word\reference.docx --resource-path=."' _n
+local citeopt ""
+capture confirm file "`repo'\refs.bib"
+if !_rc local citeopt "--citeproc --bibliography=refs.bib"
+file write `bf' `""`pandoc'" build\paper_filled.tex -o "`paper'\\`out'" --reference-doc=word\reference.docx --resource-path=. `citeopt'"' _n
 file close `bf'
 shell "`paper'\build_latex_word.bat"
 capture confirm file "`paper'\\`out'"
