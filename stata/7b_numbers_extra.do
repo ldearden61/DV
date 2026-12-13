@@ -339,6 +339,16 @@ forvalues c = 1/4 {
 	nxtxt t2_`cc'_py "`r(s)'"
 }
 
+* Treated ever-separated women in the year before PV, by child aged 0-14 (Prediction 5): full-time and not-in-labour-force rates
+foreach kk in 1 0 {
+	foreach v in ftemp nilf {
+		capture quietly svy, subpop(if cell == 1 & $childvar == `kk'): mean `v'
+		if !_rc nxtxt t2_st_`=cond("`v'" == "ftemp", "ft", "nilf")'_kids`kk'_pct `=string(100 * _b[`v'], "%4.0f")'
+	}
+	quietly count if cell == 1 & $childvar == `kk'
+	nxtxt t2_st_kids`kk'_py `=string(r(N), "%15.0fc")'
+}
+
 * Timing of the first PV relative to separation (ever-separated treated women)
 local tl1 "present"
 local tl2 "before"
