@@ -111,9 +111,11 @@ label values children_0_14 noyes
 
 /* Missing partner information needs to be filled in as quite often there are gaps when keep same partner */
 
-replace hhpxid=hhpxid[_n-1] if hhpxid[_n-1]==hhpxid[_n+1] & hhpxid=="" & hhpxid[_n-1]~=""
-replace hhpxid=hhpxid[_n-1] if hhpxid[_n-1]==hhpxid[_n+2] & hhpxid=="" & hhpxid[_n-1]~=""
-replace hhpxid=hhpxid[_n-1] if hhpxid[_n-1]==hhpxid[_n+1] & hhpxid=="" & hhpxid[_n-1]~=""
+* 13 Dec 2026: the gap filling now stays within each woman (by id); before, it could compare rows of different women.
+sort id year
+by id: replace hhpxid=hhpxid[_n-1] if hhpxid[_n-1]==hhpxid[_n+1] & hhpxid=="" & hhpxid[_n-1]~=""
+by id: replace hhpxid=hhpxid[_n-1] if hhpxid[_n-1]==hhpxid[_n+2] & hhpxid=="" & hhpxid[_n-1]~=""
+by id: replace hhpxid=hhpxid[_n-1] if hhpxid[_n-1]==hhpxid[_n+1] & hhpxid=="" & hhpxid[_n-1]~=""
 
 
 
