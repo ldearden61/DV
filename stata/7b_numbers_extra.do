@@ -206,6 +206,39 @@ foreach g in s n {
 	capture noisily regress attrit dv age age_2 belowy11 $childvar i.hhstate if fdv_`g' < ., vce(cluster id)
 	if !_rc nxadd attr_lpm_`g' `=_b[dv]' `=_se[dv]' ftemp
 }
+* Check of assumption (i) of the Wald decomposition (Online Appendix OA.C): is exposure to NON-domestic victimisation
+* similar in the two groups? (a) property crime victimisation per partnered person-year; (b) PV per person-year
+* before the woman's first observed partnership, when it cannot be by a co-resident partner.
+capture drop _grp _pcmchk _firstpy
+gen byte _grp = cond(fdv_s < ., 1, cond(fdv_n < ., 0, .))
+gen byte _pcmchk = .
+capture confirm variable lepcm
+if !_rc replace _pcmchk = lepcm == 2 if lepcm > 0 & lepcm < . & wave > 1
+else {
+	capture confirm variable pcm
+	if !_rc replace _pcmchk = pcm if wave > 1
+}
+bys id: egen _firstpy = min(cond(link_partner < ., year, .))
+foreach chk in pcm pvpre {
+	if "`chk'" == "pcm"   local cond "link_partner < . & _pcmchk < ."
+	if "`chk'" == "pvpre" local cond "year < _firstpy & dv < ."
+	local yv = cond("`chk'" == "pcm", "_pcmchk", "dv")
+	capture noisily regress `yv' i._grp if _grp < . & `cond', vce(cluster id)
+	if !_rc {
+		quietly margins _grp
+		matrix M = r(table)
+		nxtxt nd_`chk'_n `=string(100 * M[1, 1], "%4.1f")'
+		nxtxt nd_`chk'_s `=string(100 * M[1, 2], "%4.1f")'
+		quietly test 1._grp
+		nxp2 nd_`chk'_p `r(p)'
+		quietly count if _grp == 1 & `cond'
+		nxtxt nd_`chk'_s_py `=string(r(N), "%15.0fc")'
+		quietly count if _grp == 0 & `cond'
+		nxtxt nd_`chk'_n_py `=string(r(N), "%15.0fc")'
+	}
+}
+drop _grp _pcmchk _firstpy
+
 * Partnership-dated sample (the same steps as STEP 13 of 5_part3.do, without the estimation)
 preserve
 sort id year
