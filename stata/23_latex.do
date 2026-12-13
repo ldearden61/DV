@@ -8,16 +8,23 @@
 * Overleaf (Menu > GitHub > Pull GitHub changes into Overleaf). Never put HILDA data in the repository.
 ********************************************************************************
 local reports "C:\Users\lorraine_d\Dropbox\HILDA\Reports"
-local repo    "C:\Users\lorraine_d\Dropbox\HILDA\dv"
+* Local clone of the dv repository: the first of these folders that contains paper.tex is used.
+local repo ""
+foreach d in "C:\Users\lorraine_d\Dropbox\HILDA\dv" "C:\Users\lorraine_d\Documents\GitHub\dv" "C:\Users\lorraine_d\OneDrive - University College London\Documents\GitHub\dv" "C:\Users\lorraine_d\OneDrive\Documents\GitHub\dv" {
+	if "`repo'" == "" {
+		capture confirm file "`d'\paper.tex"
+		if !_rc local repo "`d'"
+	}
+}
 local paper   "C:\Users\lorraine_d\Dropbox\HILDA\Paper"
 local pandoc  "C:\Program Files\Pandoc\pandoc.exe"
 local out     "PV_paper_latex.docx"
 
-capture confirm file "`repo'\paper.tex"
-if _rc {
-	display as error "paper.tex not found in `repo': clone the dv repository there first (see README.md)."
+if "`repo'" == "" {
+	display as error "Cannot find the dv repository: clone it with GitHub Desktop, then add its folder to the list at the top of this file."
 	exit 601
 }
+display as result "Using the repository in `repo'"
 capture log close latexbuild
 log using "`paper'\latex_build.log", replace text name(latexbuild)
 
