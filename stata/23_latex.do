@@ -55,6 +55,8 @@ replace est = formatted if est == ""
 gen abs = est
 replace abs = usubstr(abs, 2, .) if inlist(usubstr(abs, 1, 1), "−", "-")
 
+capture mata: mata drop writenums()
+capture mata: mata drop filltex()
 mata:
 void writenums(string scalar fn)
 {
@@ -79,7 +81,7 @@ void filltex(string scalar texin, string scalar texout, string scalar repo)
 {
 	string colvector k, f, e, s, a, p, L
 	string scalar t, full, nm, fb, rep, rest
-	real scalar fh, i, n, left, pos, q1, q2
+	real scalar fh, i, n, left, pos, q1, q2, j, j2
 	k = st_sdata(., "key"); f = st_sdata(., "formatted"); e = st_sdata(., "est")
 	s = st_sdata(., "sefmt"); a = st_sdata(., "abs"); p = st_sdata(., "pfmt")
 	L = cat(texin)
@@ -90,8 +92,28 @@ void filltex(string scalar texin, string scalar texout, string scalar repo)
 		t = subinstr(t, "\val{" + k[i] + ":se}", s[i])
 		t = subinstr(t, "\val{" + k[i] + ":abs}", a[i])
 		t = subinstr(t, "\val{" + k[i] + ":p}", p[i])
+		t = subinstr(t, "\sdv{" + k[i] + "}", "(" + f[i] + ")")
+	}
+	// drop any \sdv{} whose key was not produced
+	while ((j = strpos(t, "\sdv{")) > 0) {
+		j2 = strpos(substr(t, j, .), "}")
+		t = substr(t, 1, j - 1) + substr(t, j + j2, .)
 	}
 	t = subinstr(t, "\input{numbers.tex}", "")
+	// Word: number equations by hand, since pandoc ignores \label and \ref
+	n = 0
+	while ((j = strpos(t, "\begin{equation}\label{")) > 0) {
+		n++
+		rest = substr(t, j + 23, .)
+		j2 = strpos(rest, "}")
+		nm = substr(rest, 1, j2 - 1)
+		rest = substr(rest, j2 + 1, .)
+		pos = strpos(rest, "\end{equation}")
+		t = substr(t, 1, j - 1) + "\[" + substr(rest, 1, pos - 1) + " \qquad (" + strofreal(n) + ")\]" + substr(rest, pos + 14, .)
+		t = subinstr(t, "\ref{" + nm + "}", strofreal(n))
+	}
+	t = subinstr(t, "\begin{keeptable}", "")
+	t = subinstr(t, "\end{keeptable}", "")
 	// event-study figures: \esfig{name}{fallback} -> the new figure if it exists, else the older image
 	while ((pos = strpos(t, "\esfig{")) > 0) {
 		rest = substr(t, pos + 7, .)

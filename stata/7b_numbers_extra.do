@@ -319,7 +319,7 @@ nxtxt t1_n_wshare `=string(100 - 100 * _b[gs], "%4.1f")'
 nxtxt t1_all_wshare 100.0
 quietly svy, subpop(if t1s): regress d0 i.group
 quietly test 2.group
-nxtxt t1_test `=cond(r(p) < 0.001, "< 0.001", "= " + string(r(p), "%5.3f"))'
+nxtxt t1_test "`=cond(r(p) < 0.001, "< 0.001", "= " + string(r(p), "%5.3f"))'"
 
 * Table 2: weighted means (and SD of mental health) of treated women in the year before PV and of controls
 capture drop cell
@@ -359,6 +359,12 @@ forvalues c = 1/4 {
 		if !inlist("`k'", "wage", "hhdisp", "transfers", "age", "hrs", "ghmh") {
 			nxtxt t2_`cc'_`k'_pct `=string(100 * `m', "%4.0f")'
 			nxtxt t2_`cc'_`k'_pc1 `=string(100 * `m', "%4.1f")'
+		}
+		if inlist("`k'", "age", "hrs", "wage", "hhdisp", "transfers") {
+			quietly estat sd
+			matrix S = r(sd)
+			nxfmt `=S[1, 1]' `ty'
+			nxtxt t2_`cc'_`k'_sd "`r(s)'"
 		}
 		if "`k'" == "ghmh" {
 			quietly estat sd
