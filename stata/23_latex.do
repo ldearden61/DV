@@ -55,6 +55,8 @@ replace est = formatted if est == ""
 gen abs = est
 replace abs = usubstr(abs, 2, .) if inlist(usubstr(abs, 1, 1), "−", "-")
 
+capture mata: mata drop writenums()
+capture mata: mata drop filltex()
 mata:
 void writenums(string scalar fn)
 {
