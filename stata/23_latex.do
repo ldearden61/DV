@@ -180,6 +180,8 @@ file write `bf' `"cd /d "`repo'""' _n
 local citeopt ""
 capture confirm file "`repo'\refs.bib"
 if !_rc local citeopt "--citeproc --bibliography=refs.bib"
+capture confirm file "`repo'\word\tables.lua"
+if !_rc local citeopt "`citeopt' --lua-filter=word\tables.lua"
 file write `bf' `""`pandoc'" build\paper_filled.tex -o "`paper'\\`out'" --reference-doc=word\reference.docx --resource-path=. `citeopt'"' _n
 file write `bf' `""`pandoc'" build\paper_filled_clean.tex -o "`paper'\\`outc'" --reference-doc=word\reference.docx --resource-path=. `citeopt'"' _n
 file close `bf'
