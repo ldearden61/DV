@@ -229,6 +229,7 @@ foreach chk in pcm pvpre {
 		matrix M = r(table)
 		nxtxt nd_`chk'_n `=string(100 * M[1, 1], "%4.1f")'
 		nxtxt nd_`chk'_s `=string(100 * M[1, 2], "%4.1f")'
+		nxtxt nd_`chk'_ratio `=string(M[1, 2] / M[1, 1], "%4.1f")'
 		quietly test 1._grp
 		nxp2 nd_`chk'_p `r(p)'
 		quietly count if _grp == 1 & `cond'
