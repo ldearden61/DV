@@ -19,6 +19,7 @@ foreach d in "C:\Users\lorraine_d\Dropbox\HILDA\dv" "C:\Users\lorraine_d\Documen
 local paper   "C:\Users\lorraine_d\Dropbox\HILDA\Paper"
 local pandoc  "C:\Program Files\Pandoc\pandoc.exe"
 local out     "PV_paper_latex.docx"
+local outc    "PV_paper_latex_clean.docx"
 
 if "`repo'" == "" {
 	display as error "Cannot find the dv repository: clone it with GitHub Desktop, then add its folder to the list at the top of this file."
@@ -57,6 +58,7 @@ replace abs = usubstr(abs, 2, .) if inlist(usubstr(abs, 1, 1), "−", "-")
 
 capture mata: mata drop writenums()
 capture mata: mata drop filltex()
+capture mata: mata drop stripcmd()
 mata:
 void writenums(string scalar fn)
 {
@@ -77,7 +79,30 @@ void writenums(string scalar fn)
 	fclose(fh)
 }
 
-void filltex(string scalar texin, string scalar texout, string scalar repo)
+// remove every \cmd{...} with its (brace-balanced) argument
+string scalar stripcmd(string scalar t, string scalar cmd)
+{
+	real scalar j, k, d, L
+	while ((j = strpos(t, cmd + "{")) > 0) {
+		d = 0
+		L = strlen(t)
+		for (k = j + strlen(cmd); k <= L; k++) {
+			if (substr(t, k, 1) == "{") d++
+			else if (substr(t, k, 1) == "}") {
+				d--
+				if (d == 0) break
+			}
+		}
+		t = substr(t, 1, j - 1) + substr(t, k + 1, .)
+		// no stray space before punctuation that followed the note
+		if (j > 1 & substr(t, j - 1, 1) == " " & substr(t, j, 1) != "") {
+			if (strpos(".,;:)", substr(t, j, 1)) > 0) t = substr(t, 1, j - 2) + substr(t, j, .)
+		}
+	}
+	return(t)
+}
+
+void filltex(string scalar texin, string scalar texout, string scalar repo, real scalar clean)
 {
 	string colvector k, f, e, s, a, p, L
 	string scalar t, full, nm, fb, rep, rest
@@ -127,7 +152,9 @@ void filltex(string scalar texin, string scalar texout, string scalar repo)
 		else rep = "\includegraphics[width=6.2in,height=3.72in]{" + fb + "}"
 		t = subinstr(t, full, rep)
 	}
-	t = subinstr(t, "\drafting{", "\emph{")
+	// clean version for circulation: drop drafting notes; otherwise show them in italics
+	if (clean) t = stripcmd(t, "\drafting")
+	else t = subinstr(t, "\drafting{", "\emph{")
 	// references: pandoc --citeproc puts the list where the refs anchor is
 	t = subinstr(t, "\bibliography{refs}", "\hypertarget{refs}{}")
 	for (n = 1; n <= 9; n++) t = subinstr(t, "{@{}L" + "Y"*n + "@{}}", "{@{}l" + "c"*n + "@{}}")
@@ -145,7 +172,8 @@ display as result "Written: `repo'\numbers.tex (" _N " estimates)"
 
 * ---- (2) Word version via Pandoc
 capture mkdir "`repo'\build"
-mata: filltex("`repo'\paper.tex", "`repo'\build\paper_filled.tex", "`repo'")
+mata: filltex("`repo'\paper.tex", "`repo'\build\paper_filled.tex", "`repo'", 0)
+mata: filltex("`repo'\paper.tex", "`repo'\build\paper_filled_clean.tex", "`repo'", 1)
 tempname bf
 file open `bf' using "`paper'\build_latex_word.bat", write replace
 file write `bf' `"cd /d "`repo'""' _n
@@ -153,9 +181,13 @@ local citeopt ""
 capture confirm file "`repo'\refs.bib"
 if !_rc local citeopt "--citeproc --bibliography=refs.bib"
 file write `bf' `""`pandoc'" build\paper_filled.tex -o "`paper'\\`out'" --reference-doc=word\reference.docx --resource-path=. `citeopt'"' _n
+file write `bf' `""`pandoc'" build\paper_filled_clean.tex -o "`paper'\\`outc'" --reference-doc=word\reference.docx --resource-path=. `citeopt'"' _n
 file close `bf'
 shell "`paper'\build_latex_word.bat"
 capture confirm file "`paper'\\`out'"
 if _rc display as error "Pandoc did not write `out': run build_latex_word.bat in a Command Prompt to see the message."
 else  display as result "Written: `paper'\\`out'"
+capture confirm file "`paper'\\`outc'"
+if _rc display as error "Pandoc did not write `outc'."
+else  display as result "Written: `paper'\\`outc' (no drafting notes)"
 log close latexbuild
