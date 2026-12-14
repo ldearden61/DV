@@ -79,7 +79,7 @@ void filltex(string scalar texin, string scalar texout, string scalar repo)
 {
 	string colvector k, f, e, s, a, p, L
 	string scalar t, full, nm, fb, rep, rest
-	real scalar fh, i, n, left, pos, q1, q2
+	real scalar fh, i, n, left, pos, q1, q2, j, j2
 	k = st_sdata(., "key"); f = st_sdata(., "formatted"); e = st_sdata(., "est")
 	s = st_sdata(., "sefmt"); a = st_sdata(., "abs"); p = st_sdata(., "pfmt")
 	L = cat(texin)
@@ -90,8 +90,16 @@ void filltex(string scalar texin, string scalar texout, string scalar repo)
 		t = subinstr(t, "\val{" + k[i] + ":se}", s[i])
 		t = subinstr(t, "\val{" + k[i] + ":abs}", a[i])
 		t = subinstr(t, "\val{" + k[i] + ":p}", p[i])
+		t = subinstr(t, "\sdv{" + k[i] + "}", "(" + f[i] + ")")
+	}
+	// drop any \sdv{} whose key was not produced
+	while ((j = strpos(t, "\sdv{")) > 0) {
+		j2 = strpos(substr(t, j, .), "}")
+		t = substr(t, 1, j - 1) + substr(t, j + j2, .)
 	}
 	t = subinstr(t, "\input{numbers.tex}", "")
+	t = subinstr(t, "\begin{keeptable}", "")
+	t = subinstr(t, "\end{keeptable}", "")
 	// event-study figures: \esfig{name}{fallback} -> the new figure if it exists, else the older image
 	while ((pos = strpos(t, "\esfig{")) > 0) {
 		rest = substr(t, pos + 7, .)

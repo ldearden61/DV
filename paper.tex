@@ -87,6 +87,8 @@
 \makeatletter
 \newcommand{\val}[1]{\ifcsname val@#1\endcsname\csname val@#1\endcsname\else\textbf{\textcolor{orange}{??\detokenize{#1}}}\fi}
 \newcommand{\setval}[2]{\expandafter\def\csname val@#1\endcsname{#2}}
+\newenvironment{keeptable}{\par\medskip\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}{\end{minipage}\par\medskip}
+\newcommand{\sdv}[1]{\ifcsname val@#1\endcsname(\csname val@#1\endcsname)\fi}
 \makeatother
 \input{numbers.tex}
 % Table columns: L = first (label) column, Y = centred number columns; \ycolw is set before each table.
@@ -219,16 +221,14 @@ Our sample consists of women aged 15 to 65 who are observed living with a partne
 
 Table 1 shows the number of waves in which women in each group report PV. Of the \val{t1u_all_N} ever-partnered women in Table 1, \val{t1u_s_N} (\val{t1_s_wshare}\%, weighted) ever separate. Among them, \val{t1_s_any}\% report PV in at least one wave, compared with \val{t1_n_any}\% of never-separated women; the difference is highly significant (\emph{p} \val{t1_test}). Ever-separated women are also far more likely to report PV repeatedly: \val{t1_s_two}\% report it in two or more waves, against \val{t1_n_two}\% of never-separated women. 
 
+\begin{keeptable}
 \textbf{Table 1.} Number of waves in which an ever-partnered woman reports physical violence, by separation status
 
 {\small\setlength{\tabcolsep}{4pt}\setlength{\ycolw}{0.150\linewidth}
-\begin{longtable}[]{@{}LYYYY@{}}
+\begin{tabular}{@{}LYYYY@{}}
 \toprule\noalign{}
 & Ever separated & Never separated & Total & Test \\
 \midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
 Women (unweighted) & \val{t1u_s_N} & \val{t1u_n_N} & \val{t1u_all_N} & \\
 Share of women (\%) & \val{t1_s_wshare} & \val{t1_n_wshare} & 100.0 & \\
 Waves with PV reported (\%): & & & & \\
@@ -242,10 +242,12 @@ Waves with PV reported (\%): & & & & \\
 7 & \val{t1_s_7} & \val{t1_n_7} & \val{t1_all_7} &  \\
 8 & \val{t1_s_8} & \val{t1_n_8} & \val{t1_all_8} &  \\
 9 & \val{t1_s_9} & \val{t1_n_9} & \val{t1_all_9} &  \\
-\end{longtable}
+\bottomrule\noalign{}
+\end{tabular}
 }
 
 Notes: HILDA waves 1--22. Sample: women aged 15--65 observed with a partner in at least one wave. Column percentages, weighted with the HILDA self-completion cross-section weights; the numbers of women are unweighted. The test is of equality across groups in the probability of never reporting PV and is design-based.
+\end{keeptable}
 
 \hypertarget{d.-outcomes}{%
 \subsection{D. Outcomes}\label{d.-outcomes}}
@@ -256,17 +258,16 @@ We also study health and wellbeing, which are both outcomes of interest in their
 
 Table 2 describes treated women in the year before they first report PV, and never-treated women over all the years in which they are observed. Within the ever-separated group, treated women are younger than controls (\val{t2_st_age} versus \val{t2_sc_age} years), more likely to have children under 15 (\val{t2_st_kids_pct}\% versus \val{t2_sc_kids_pct}\%) and less likely to have completed Year 12. Before PV they are already less likely to work full-time (\val{t2_st_ft_pct}\% versus \val{t2_sc_ft_pct}\%), earn less, receive more in transfers and report worse mental health (SF-36 score \val{t2_st_ghmh} versus \val{t2_sc_ghmh}). Treated never-separated women are closer to their controls in employment and income, but they too have worse mental health before PV. These differences in levels are what the DiD design allows for; the identifying assumption concerns trends, which we examine in Section IV.C and with the event-study estimates. The reweighting used for the never-separated group (Section VI.A) brings its treated women into line with treated ever-separated women in age, children, full-time work and non-participation. 
 
+\begin{keeptable}
 \textbf{Table 2.} Characteristics of treated women before first PV and of never-treated women, by separation status
 
 {\small\setlength{\tabcolsep}{4pt}\setlength{\ycolw}{0.150\linewidth}
-\begin{longtable}[]{@{}LYYYY@{}}
+\begin{tabular}{@{}LYYYY@{}}
 \toprule\noalign{}
 & Ever separated: treated & Ever separated: control & Never separated: treated & Never separated: control \\
 \midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
 Age (years) & \val{t2_st_age} & \val{t2_sc_age} & \val{t2_nt_age} & \val{t2_nc_age} \\
+ & \sdv{t2_st_age_sd} & \sdv{t2_sc_age_sd} & \sdv{t2_nt_age_sd} & \sdv{t2_nc_age_sd} \\
 Left school before Year 12 & \val{t2_st_lowed} & \val{t2_sc_lowed} & \val{t2_nt_lowed} & \val{t2_nc_lowed} \\
 Dependent child aged 0--14 & \val{t2_st_kids} & \val{t2_sc_kids} & \val{t2_nt_kids} & \val{t2_nc_kids} \\
 Employed full-time & \val{t2_st_ft} & \val{t2_sc_ft} & \val{t2_nt_ft} & \val{t2_nc_ft} \\
@@ -274,16 +275,23 @@ Employed part-time & \val{t2_st_pt} & \val{t2_sc_pt} & \val{t2_nt_pt} & \val{t2_
 Unemployed & \val{t2_st_unemp} & \val{t2_sc_unemp} & \val{t2_nt_unemp} & \val{t2_nc_unemp} \\
 Not in the labour force & \val{t2_st_nilf} & \val{t2_sc_nilf} & \val{t2_nt_nilf} & \val{t2_nc_nilf} \\
 Usual weekly hours (incl.~zeros) & \val{t2_st_hrs} & \val{t2_sc_hrs} & \val{t2_nt_hrs} & \val{t2_nc_hrs} \\
+ & \sdv{t2_st_hrs_sd} & \sdv{t2_sc_hrs_sd} & \sdv{t2_nt_hrs_sd} & \sdv{t2_nc_hrs_sd} \\
 Wage and salary income (\$) & \val{t2_st_wage} & \val{t2_sc_wage} & \val{t2_nt_wage} & \val{t2_nc_wage} \\
+ & \sdv{t2_st_wage_sd} & \sdv{t2_sc_wage_sd} & \sdv{t2_nt_wage_sd} & \sdv{t2_nc_wage_sd} \\
 Equivalised household disposable income (\$) & \val{t2_st_hhdisp} & \val{t2_sc_hhdisp} & \val{t2_nt_hhdisp} & \val{t2_nc_hhdisp} \\
+ & \sdv{t2_st_hhdisp_sd} & \sdv{t2_sc_hhdisp_sd} & \sdv{t2_nt_hhdisp_sd} & \sdv{t2_nc_hhdisp_sd} \\
 Government transfers (\$) & \val{t2_st_transfers} & \val{t2_sc_transfers} & \val{t2_nt_transfers} & \val{t2_nc_transfers} \\
+ & \sdv{t2_st_transfers_sd} & \sdv{t2_sc_transfers_sd} & \sdv{t2_nt_transfers_sd} & \sdv{t2_nc_transfers_sd} \\
 SF-36 mental health (0--100) & \val{t2_st_ghmh} & \val{t2_sc_ghmh} & \val{t2_nt_ghmh} & \val{t2_nc_ghmh} \\
+ & \sdv{t2_st_ghmh_sd} & \sdv{t2_sc_ghmh_sd} & \sdv{t2_nt_ghmh_sd} & \sdv{t2_nc_ghmh_sd} \\
 Women & \val{sc_sep_tr} & \val{sc_sep_ctrl} & \val{sc_nosep_tr} & \val{sc_nosep_ctrl} \\
 Person-years & \val{t2_st_py} & \val{t2_sc_py} & \val{t2_nt_py} & \val{t2_nc_py} \\
-\end{longtable}
+\bottomrule\noalign{}
+\end{tabular}
 }
 
-Notes: HILDA waves 1--22, women aged 15--65. Treated women are measured in the last wave before their first report of PV while partnered; never-treated women are averaged over all their person-years. Amounts in 2022 Australian dollars. Means weighted with the HILDA self-completion cross-section weights; numbers of women and person-years are unweighted.
+Notes: HILDA waves 1--22, women aged 15--65. Treated women are measured in the last wave before their first report of PV while partnered; never-treated women are averaged over all their person-years. Amounts in 2022 Australian dollars. Means, with standard deviations of continuous variables in parentheses, weighted with the HILDA self-completion cross-section weights; numbers of women and person-years are unweighted.
+\end{keeptable}
 
 \hypertarget{iii.-conceptual-framework}{%
 \section{III. Conceptual Framework}\label{iii.-conceptual-framework}}
@@ -376,16 +384,14 @@ where \emph{c}ᵢ is the year the partnership starts, α\textsubscript{i} are in
 
 Table 3 reports five-year average effects on labour market status. For ever-separated women, a first report of PV while partnered reduces the probability of full-time employment by \val{s01_ftemp:abs} percentage points (SE \val{s01_ftemp:se}). Relative to a pre-event full-time employment rate of \val{t2_st_ft_pc1}\%, this is a \val{pct_s01_ftemp}\% decline. The fall in full-time work is not offset by part-time work or unemployment, neither of which changes significantly. Instead, the share of women not in the labour force rises by \val{s01_nilf:est} points (SE \val{s01_nilf:se}), a \val{pct_s01_nilf}\% increase on a pre-event base of \val{t2_st_nilf_pc1}\%. The overall employment effect is \val{s01_emp:est} points (SE \val{s01_emp:se}). Weekly hours, including zeros for those not in work, fall by \val{s01_hrs:abs} (SE \val{s01_hrs:se}), or \val{pct_s01_hrs}\%. Among women who remain employed, hours fall by a similar \val{s01_hours:abs} a week, though this is not quite significant. For never-separated women, none of the estimates is significant and all are small. The last column shows that the differences between the groups are imprecise for the labour market outcomes: the never-separated estimates cannot rule out effects of the size found for ever-separated women.
 
+\begin{keeptable}
 \textbf{Table 3.} Effect of physical violence on labour market status, by separation status (five-year average)
 
 {\small\setlength{\tabcolsep}{4pt}\setlength{\ycolw}{0.208\linewidth}
-\begin{longtable}[]{@{}LYYY@{}}
+\begin{tabular}{@{}LYYY@{}}
 \toprule\noalign{}
 Outcome & Ever separated & Never separated & Difference \\
 \midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
 Employed full-time & \val{s01_ftemp} & \val{s02_ftemp} & \val{diff_ftemp} \\
 Employed part-time & \val{s01_ptemp} & \val{s02_ptemp} & \val{diff_ptemp} \\
 Employed & \val{s01_emp} & \val{s02_emp} & \val{diff_emp} \\
@@ -396,10 +402,12 @@ Weekly hours (employed only) & \val{s01_hours} & \val{s02_hours} & \val{diff_hou
 Pre-event mean, full-time / NILF / hours & \val{t2_st_ft_pc1} / \val{t2_st_nilf_pc1} / \val{t2_st_hrs} & \val{t2_nt_ft_pc1} / \val{t2_nt_nilf_pc1} / \val{t2_nt_hrs} & \\
 Treated women (full-time estimate) & \val{nt_s01} & \val{nt_s02} & \\
 Comparison women & \val{sc_sep_ctrl} & \val{sc_nosep_ctrl} & \\
-\end{longtable}
+\bottomrule\noalign{}
+\end{tabular}
 }
 
 Notes: Callaway--Sant'Anna doubly robust estimates, never-treated women in the same group as controls; simple aggregate of post-event group-time effects over e = 0,\ldots,4. Status outcomes in percentage points. Standard errors, clustered by woman, in parentheses. The difference column treats the two estimates as independent: every woman belongs to exactly one group. Because two women in the same household can fall in different groups, we also check standard errors clustered by household. \drafting{{[}Final version: report the household-clustered check from the waves 1--25 run, including the number of households with women in both groups.{]}} * p \textless{} 0.10, ** p \textless{} 0.05, *** p \textless{} 0.01.
+\end{keeptable}
 
 Figure 1, and Online Appendix Figures OA1 and OA3 for non-participation and hours, show the event-study estimates, with every coefficient measured relative to the year before PV (a universal base period). For ever-separated women, the pre-event coefficients for full-time employment are small and insignificant (\val{es_s_ftemp_m5:est}, \val{es_s_ftemp_m4:est}, \val{es_s_ftemp_m3:est} and \val{es_s_ftemp_m2:est} points at e = −5 to −2; average \val{es_s_ftemp_pre:est}; joint test of the four leads p \val{es_s_ftemp_pjeq}). The effects emerge at the time of the event and do not fade: full-time employment is lower in every post-event year (\val{es_s_ftemp_p0:est}, \val{es_s_ftemp_p1:est}, \val{es_s_ftemp_p2:est}, \val{es_s_ftemp_p3:est} and \val{es_s_ftemp_p4:est} points at e = 0 to 4; average \val{es_s_ftemp_post:est}, p \val{es_s_ftemp_post:p}), and the effects at e = 3 and 4 are larger than at e = 0. Hours follow the same pattern (post-event average \val{es_s_hrs_post:est}, p \val{es_s_hrs_post:p}; leads jointly p \val{es_s_hrs_pjeq}). Non-participation rises at once (\val{es_s_nilf_p0:est} and \val{es_s_nilf_p1:est} points at e = 0 and 1, then \val{es_s_nilf_p2:est}, \val{es_s_nilf_p3:est} and \val{es_s_nilf_p4:est}; average \val{es_s_nilf_post:est}, p \val{es_s_nilf_post:p}), but its pre-event coefficients (\val{es_s_nilf_m5:est}, \val{es_s_nilf_m4:est}, \val{es_s_nilf_m3:est}, \val{es_s_nilf_m2:est}; leads jointly p \val{es_s_nilf_pjeq}) show an upward drift before the violence, and the placebo test in Section VI.A gives a marginally significant effect (\val{s40_nilf:est}, p \val{s40_nilf:p}). We therefore regard the rise in non-participation as an immediate response whose size is less certain than the fall in full-time work. For never-separated women, the post-event coefficients are close to zero and insignificant.  We test parallel trends with a joint Wald test that the four event-study leads (e = −5 to −2, each relative to e = −1) are zero. With 19 cohorts and few treated women in each, a test of every pre-event group-time effect separately would have over 70 degrees of freedom and be dominated by noise in small cells; the four-lead test aggregates across cohorts first. For ever-separated women it does not reject for any outcome: p \val{es_s_ftemp_pjeq} for full-time employment, \val{es_s_nilf_pj} for non-participation, \val{es_s_hrs_pj} for hours, \val{es_s_r_wage_pj} for wages, \val{es_s_r_hifdip_eq_pj} for household disposable income, \val{es_s_r_bnfapt_pj} for transfers and \val{es_s_ghmh_pj} for mental health (Online Appendix OA.B).
 
@@ -411,16 +419,14 @@ Notes: Event-study estimates θ(e) with 95\% confidence intervals. e = 0 is the 
 
 Table 4 reports the event-time effects for ever-separated women from the imputation estimator of \citet{borusyak2024}, which uses all untreated observations to impute counterfactual outcomes and is typically more precise than the Callaway--Sant'Anna estimator when, as here, cohorts are small. The estimates confirm the main results. Full-time employment falls by \val{imp_s_ftemp_tau0:abs} points in the first year and by \val{imp_s_ftemp_tau4:abs} points by the fifth. Non-participation rises by \val{imp_s_nilf_tau0:est} points at once, then by between \val{imp_s_nilf_min14} and \val{imp_s_nilf_max14} points. Hours fall by between \val{imp_s_hrs_max:abs} and \val{imp_s_hrs_min:abs} in every year. Wage and salary income falls by \$\val{imp_s_r_wage_tau0:abs} in the first year and by \$\val{imp_s_r_wage_tau4:abs} by the fifth, so the earnings loss grows over time. Household disposable income falls by between \$\val{imp_s_r_hifdip_eq_max:abs} and \$\val{imp_s_r_hifdip_eq_min:abs} in every year, and transfers rise by between \$\val{imp_s_r_bnfapt_min} and \$\val{imp_s_r_bnfapt_max}. \val{imp_s_nsigpre_txt} of the \val{imp_s_npre} pre-event coefficients is significant at the 5\% level. For never-separated women (panel B), the imputation estimates for employment, hours, wages and household income are small and insignificant in every year.
 
+\begin{keeptable}
 \textbf{Table 4.} Event-time effects, imputation estimator
 
 {\small\setlength{\tabcolsep}{4pt}\setlength{\ycolw}{0.092\linewidth}
-\begin{longtable}[]{@{}LYYYYYY@{}}
+\begin{tabular}{@{}LYYYYYY@{}}
 \toprule\noalign{}
 Outcome & e = 0 & e = 1 & e = 2 & e = 3 & e = 4 & Smallest pre-event p \\
 \midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
 \emph{A. Ever-separated women} & & & & & & \\
 Employed full-time (pp) & \val{imp_s_ftemp_tau0} & \val{imp_s_ftemp_tau1} & \val{imp_s_ftemp_tau2} & \val{imp_s_ftemp_tau3} & \val{imp_s_ftemp_tau4} & \val{imp_s_ftemp_minp} \\
 Not in the labour force (pp) & \val{imp_s_nilf_tau0} & \val{imp_s_nilf_tau1} & \val{imp_s_nilf_tau2} & \val{imp_s_nilf_tau3} & \val{imp_s_nilf_tau4} & \val{imp_s_nilf_minp} \\
@@ -437,26 +443,26 @@ Wages and salaries (\$) & \val{imp_n_r_wage_tau0} & \val{imp_n_r_wage_tau1} & \v
 Household disposable equivalised income (\$) & \val{imp_n_r_hifdip_eq_tau0} & \val{imp_n_r_hifdip_eq_tau1} & \val{imp_n_r_hifdip_eq_tau2} & \val{imp_n_r_hifdip_eq_tau3} & \val{imp_n_r_hifdip_eq_tau4} & \val{imp_n_r_hifdip_eq_minp} \\
 Government benefit transfers (\$) & \val{imp_n_r_bnfapt_tau0} & \val{imp_n_r_bnfapt_tau1} & \val{imp_n_r_bnfapt_tau2} & \val{imp_n_r_bnfapt_tau3} & \val{imp_n_r_bnfapt_tau4} & \val{imp_n_r_bnfapt_minp} \\
 SF-36 mental health (0--100) & \val{imp_n_ghmh_tau0} & \val{imp_n_ghmh_tau1} & \val{imp_n_ghmh_tau2} & \val{imp_n_ghmh_tau3} & \val{imp_n_ghmh_tau4} & \val{imp_n_ghmh_minp} \\
-\end{longtable}
+\bottomrule\noalign{}
+\end{tabular}
 }
 
 Notes: \citet{borusyak2024} imputation estimator with woman and year fixed effects and age and its square as controls; horizons 0--4 and four pre-event coefficients. Standard errors in parentheses. The last column gives the smallest p-value among the four pre-event coefficients. Women whose fixed effect cannot be imputed (no untreated observation) are dropped. * p \textless{} 0.10, ** p \textless{} 0.05, *** p \textless{} 0.01.
+\end{keeptable}
 
 \hypertarget{b.-earnings-household-income-and-transfers}{%
 \subsection{B. Earnings, household income and transfers}\label{b.-earnings-household-income-and-transfers}}
 
 Table 5 turns to income. Again, significant effects are confined to ever-separated women. For them, PV reduces annual income from wages and salaries by \$\val{s01_r_wage:abs} (SE \val{s01_r_wage:se}; from a pre-event mean of \$\val{t2_st_wage}, a \val{pct_s01_r_wage}\% fall). The real hourly wage of employed women is unaffected, so the earnings loss operates through the extensive margin and hours rather than pay rates. Equivalised household gross income falls by \$\val{s01_r_hifefp_eq:abs} and equivalised household disposable income by \$\val{s01_r_hifdip_eq:abs} (\val{pct_s01_r_hifdip_eq}\%, from \$\val{t2_st_hhdisp}); the smaller fall in disposable income reflects the cushioning effect of the tax system, since gross income already includes government benefits. As Prediction 6 implies, the fall in household gross income is \val{gross_vs_wage_ratio} times the fall in the woman's own earnings, mainly reflecting the loss of the partner's income when the couple separates, so for household income in particular our estimates capture the combined effect of PV and the separation that often follows it. The timing differs between the two margins: when we keep only PV reported while the woman was certainly still partnered, the employment loss is as large as in the main estimates but the five-year household income loss is much smaller (Online Appendix OA.A). The employment loss is immediate, while household income losses build up as the relationship ends. Government benefit transfers rise by \$\val{s01_r_bnfapt:est} a year (\val{pct_s01_r_bnfapt}\%, from \$\val{t2_st_transfers}), reflecting greater eligibility for, and larger payments of, means-tested benefits. The differences between the two groups are significant for household income and transfers.
 
+\begin{keeptable}
 \textbf{Table 5.} Effect of physical violence on income, transfers and taxes, by separation status (five-year average, 2022 A\$)
 
 {\small\setlength{\tabcolsep}{4pt}\setlength{\ycolw}{0.208\linewidth}
-\begin{longtable}[]{@{}LYYY@{}}
+\begin{tabular}{@{}LYYY@{}}
 \toprule\noalign{}
 Outcome & Ever separated & Never separated & Difference \\
 \midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
 Income from wages and salaries & \val{s01_r_wage} & \val{s02_r_wage} & \val{diff_r_wage} \\
 Hourly wage (employed) & \val{s01_r_hrly_wage} & \val{s02_r_hrly_wage} & \val{diff_r_hrly_wage} \\
 Household gross equivalised income & \val{s01_r_hifefp_eq} & \val{s02_r_hifefp_eq} & \val{diff_r_hifefp_eq} \\
@@ -467,10 +473,12 @@ Net contribution to government & \val{s01_r_netcontrib} & \val{s02_r_netcontrib}
 Receives Parenting Payment (pp) & \val{s01_parpay} & \val{s02_parpay} & \val{diff_parpay} \\
 Receives child support (pp) & \val{s01_childsupp} & \val{s02_childsupp} & \val{diff_childsupp} \\
 Renting (pp) & \val{s01_rent} & \val{s02_rent} & \val{diff_rent} \\
-\end{longtable}
+\bottomrule\noalign{}
+\end{tabular}
 }
 
 Notes: As for Table 3. Amounts in 2022 Australian dollars per year. Net contribution to government is income tax paid minus government benefit transfers. \drafting{{[}Check units: household equivalised versus individual amounts; prices to be moved to 2025--26 dollars in the final run.{]}}
+\end{keeptable}
 
 The event-study estimates show distinct dynamics across outcomes. Because income is measured over the previous financial year, part of the year measured at \emph{e} = 0 pre-dates the violence, so income effects at \emph{e} = 0 are attenuated (Section IV.B). With that caveat, the loss in wage and salary income grows over the five post-event years (Figure 2; post-event average −\$\val{es_s_r_wage_post:abs}, p \val{es_s_r_wage_post:p}; imputation estimates rising from −\$\val{imp_s_r_wage_tau0:abs} at e = 0 to −\$\val{imp_s_r_wage_tau4:abs} at e = 4). The falls in equivalised household gross and disposable income are immediate and stable (Online Appendix Figure OA2 and Figure 3; disposable income average −\$\val{es_s_r_hifdip_eq_post:abs}, p \val{es_s_r_hifdip_eq_post:p}). Benefit receipt follows an inverted U: it rises at once, peaks two years after the violence and then declines, while remaining significantly above that of comparison women (Figure 4; average +\$\val{es_s_r_bnfapt_post:est}, p \val{es_s_r_bnfapt_post:p}). For all of these outcomes the pre-event averages are small and insignificant.
 
@@ -520,16 +528,14 @@ Table 6 reports the estimates dated from the start of the partnership (Section I
 
 The labour market estimates are larger but less secure. Full-time employment is \val{ch_main_ftemp_post:abs} points lower and employment \val{ch_main_emp_post:abs} points lower, non-participation \val{ch_main_nilf_post:est} points higher and hours \val{ch_main_hrs_post:abs} lower, all highly significant. But the joint pre-tests reject for full-time employment (p \val{ch_main_ftemp_pjeq}), employment (p \val{ch_main_emp_pjeq}) and hours (p \val{ch_main_hrs_pjeq}). The reason is the base year: in the year before the partnership begins, women entering abusive partnerships are unusually likely to work full-time, about \val{ch_main_ftemp_m2:abs} points more than two years earlier. Measured against the average of the four pre-partnership years, the fall in full-time employment is about \val{ch_main_ftemp_vs4:abs} points, and without the weights it is \val{ch_unweighted_ftemp_post:abs} points and insignificant. We therefore treat the labour market estimates from this design as indicative. They are of the same order as Adams et al.'s 6.7 point fall in employment in the first year of an abusive partnership. \drafting{{[}Consider re-estimating with a base of e = −2 or the average of e = −4 to −1, and with the larger sample from waves 1--25.{]}}
 
+\begin{keeptable}
 \textbf{Table 6.} Effects of an abusive partnership, dated from the start of co-residence (average over e = 0,\ldots,4)
 
 {\small\setlength{\tabcolsep}{4pt}\setlength{\ycolw}{0.115\linewidth}
-\begin{longtable}[]{@{}LYYYYY@{}}
+\begin{tabular}{@{}LYYYYY@{}}
 \toprule\noalign{}
 Outcome & Main & Pre-period average & Joint pre-test p & PV in start year counted & Unweighted \\
 \midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
 Employed full-time (pp) & \val{ch_main_ftemp_post} & \val{ch_main_ftemp_pre} & \val{ch_main_ftemp_pj} & \val{ch_pvstart_ftemp_post} & \val{ch_unweighted_ftemp_post} \\
 Employed (pp) & \val{ch_main_emp_post} & \val{ch_main_emp_pre} & \val{ch_main_emp_pj} & \val{ch_pvstart_emp_post} & \val{ch_unweighted_emp_post} \\
 Not in the labour force (pp) & \val{ch_main_nilf_post} & \val{ch_main_nilf_pre} & \val{ch_main_nilf_pj} & \val{ch_pvstart_nilf_post} & \val{ch_unweighted_nilf_post} \\
@@ -540,10 +546,12 @@ Government benefit transfers (\$) & \val{ch_main_r_bnfapt_post} & \val{ch_main_r
 SF-36 mental health (0--100) & \val{ch_main_ghmh_post} & \val{ch_main_ghmh_pre} & \val{ch_main_ghmh_pj} & \val{ch_pvstart_ghmh_post} & \val{ch_unweighted_ghmh_post} \\
 Poor mental health, MHI-5 ≤ 52 (pp) & \val{ch_main_mhi5_poor_post} & \val{ch_main_mhi5_poor_pre} & \val{ch_main_mhi5_poor_pj} & \val{ch_pvstart_mhi5_poor_post} & \val{ch_unweighted_mhi5_poor_post} \\
 Life satisfaction (0--10) & \val{ch_main_losat_post} & \val{ch_main_losat_pre} & \val{ch_main_losat_pj} & \val{ch_pvstart_losat_post} & \val{ch_unweighted_losat_post} \\
-\end{longtable}
+\bottomrule\noalign{}
+\end{tabular}
 }
 
 Notes: Equation 4. \val{ch_n_abusive} abusive and \val{ch_n_control} comparison partnerships. Individual and start-year-by-event-time fixed effects; base year e = −1. Main and `PV in start year counted' columns weight comparison women to match abusive-partnership women in the year before cohabitation. Pre-period average is the mean of δ\textsubscript{e} over e = −4,\ldots,−2; the joint test is of δ\textsubscript{−4} = δ\textsubscript{−3} = δ\textsubscript{−2} = 0. Standard errors clustered by woman in parentheses. * p \textless{} 0.10, ** p \textless{} 0.05, *** p \textless{} 0.01.
+\end{keeptable}
 
 \hypertarget{vi.-robustness-and-heterogeneity}{%
 \section{VI. Robustness and Heterogeneity}\label{vi.-robustness-and-heterogeneity}}
@@ -562,16 +570,14 @@ Finally, we also computed the sensitivity bounds of \citet{rambachan2023}. With 
 
 Prediction 5 implies that the response should be largest for women closest to the participation margin, and is ambiguous for mothers. Table 7 reports estimates by age, by whether the woman has a child aged 0--14 and by education, each measured in the year before PV. Because these characteristics also shape labour market trends, each subgroup of treated women is compared only with control women in the same group: the control person-years are restricted to the same age group, the same children status or the same education. No split controls for its own indicator; the age splits keep age as a linear covariate, and the mothers' estimates control for the number of children aged 0--14. The employment losses are concentrated among women without young children: their full-time employment falls by \val{s54_kids0_ftemp:abs} points (SE \val{s54_kids0_ftemp:se}), employment by \val{s54_kids0_emp:abs} points and weekly hours by \val{s54_kids0_hrs:abs}, and non-participation rises by \val{s54_kids0_nilf:est} points. For mothers, the falls in full-time employment (\val{s54_kids1_ftemp:abs} points, SE \val{s54_kids1_ftemp:se}) and part-time employment (\val{s54_kids1_ptemp:abs} points) are small and insignificant, but non-participation rises by \val{s54_kids1_nilf:est} points (SE \val{s54_kids1_nilf:se}) while unemployment falls by \val{s54_kids1_unemp:abs}, suggesting that some mothers stop looking for work rather than leave a job. Mothers' household income falls by much less than that of other women, because their transfers rise by more (Section V.E). By age, the employment response is concentrated among women under 30, a group close in age to the young women studied by \citet{sobeck2025}: their full-time employment falls by \val{s56_young1_ftemp:abs} points (SE \val{s56_young1_ftemp:se}), against \val{s56_age30p1_ftemp:abs} points (SE \val{s56_age30p1_ftemp:se}) for women aged 30 and over, although household income falls significantly in both groups. The effects for women who left school at Year 11 or below and for those who completed Year 12 are similar (\val{s55_lowed1_ftemp} and \val{s55_lowed0_ftemp} points). The subgroups are small and the estimates should be read as indicative; we have not tested formally whether the subgroup effects differ. The split by full-time work before PV is dominated by mean reversion (women working full-time before PV are bound to become less likely to do so, and vice versa) and we do not interpret it. We do not split by whether PV is reported more than once: repeat reporting happens after the first report and partly depends on it, and there is no comparable control group.
 
+\begin{keeptable}
 \textbf{Table 7.} Heterogeneity in the effects for ever-separated women (five-year average)
 
 {\small\setlength{\tabcolsep}{4pt}\setlength{\ycolw}{0.208\linewidth}
-\begin{longtable}[]{@{}LYYY@{}}
+\begin{tabular}{@{}LYYY@{}}
 \toprule\noalign{}
 Subgroup (at the year before PV) & Full-time (pp) & Not in labour force (pp) & HH disposable income (\$) \\
 \midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
 Aged under 30 & \val{s56_young1_ftemp} & \val{s56_young1_nilf} & \val{s56_young1_r_hifdip_eq} \\
 Aged 30 and over & \val{s56_age30p1_ftemp} & \val{s56_age30p1_nilf} & \val{s56_age30p1_r_hifdip_eq} \\
 Child aged 0--14 & \val{s54_kids1_ftemp} & \val{s54_kids1_nilf} & \val{s54_kids1_r_hifdip_eq} \\
@@ -580,26 +586,26 @@ Left school at Year 11 or below & \val{s55_lowed1_ftemp} & \val{s55_lowed1_nilf}
 Completed Year 12 & \val{s55_lowed0_ftemp} & \val{s55_lowed0_nilf} & \val{s55_lowed0_r_hifdip_eq} \\
 Full-time in year before PV & \val{s50_ftpre1_ftemp} & \val{s50_ftpre1_nilf} & \val{s50_ftpre1_r_hifdip_eq} \\
 Not full-time in year before PV & \val{s50_ftpre0_ftemp} & \val{s50_ftpre0_nilf} & \val{s50_ftpre0_r_hifdip_eq} \\
-\end{longtable}
+\bottomrule\noalign{}
+\end{tabular}
 }
 
 Notes: Callaway--Sant'Anna doubly robust estimates (no state dummies). In the age, children and education splits, treated women in each subgroup are compared with never-treated ever-separated women in the same group (control person-years restricted to the same age group, children status or education); in the split by full-time work before PV, with all never-treated ever-separated women. No split controls for its own indicator: the age splits control for age (linear), education and children; the children splits for age, its square and education, and for mothers also the number of children aged 0--14; the education splits for age, its square and children; the full-time splits for age, its square, education and children. Standard errors in parentheses. The split by full-time work before PV mechanically reflects mean reversion. * p \textless{} 0.10, ** p \textless{} 0.05, *** p \textless{} 0.01.
+\end{keeptable}
 
 \hypertarget{vii.-from-physical-violence-to-domestic-violence}{%
 \section{VII. From Physical Violence to Domestic Violence}\label{vii.-from-physical-violence-to-domestic-violence}}
 
 Table 8 applies the decomposition in Section IV.D. With shares reporting PV while partnered of \val{p_s} among ever-separated and \val{p_n} among never-separated women, Equation 3 gives β\textsubscript{DV} = \val{wald_cs}β\textsubscript{s} − \val{wald_cn}β\textsubscript{n}. We compute it using both the raw never-separated estimate and the estimate reweighted to the pre-violence characteristics of ever-separated treated women. The implied effect of DV on full-time employment is \val{dvn_ftemp:est} percentage points (SE \val{dvn_ftemp:se}), \val{wald_pct_ftemp}\% larger than the PV estimate. The implied effects on non-participation (\val{dvn_nilf:est} points), hours (\val{dvn_hrs:est}), wage and salary income (−\$\val{dvn_r_wage:abs}), equivalised household disposable income (−\$\val{dvn_r_hifdip_eq:abs}) and transfers (+\$\val{dvn_r_bnfapt:est}) are \val{wald_pct_min_noft}--\val{wald_pct_max_noft}\% larger than the PV estimates, and all are significant. The implied fall in each woman's net contribution to government is \$\val{dvn_r_netcontrib:abs} a year. For mental health the implied DV effect over the five-year window is small and insignificant (\val{dvn_ghmh:est}, SE \val{dvn_ghmh:se}), consistent with the short-lived health response found in Section V.D. Reweighting the never-separated group makes little difference. Online Appendix OA.C reports the implied effect of non-domestic violence and an external check on the equal-incidence assumption.
 
+\begin{keeptable}
 \textbf{Table 8.} Implied effects of domestic violence
 
 {\small\setlength{\tabcolsep}{4pt}\setlength{\ycolw}{0.150\linewidth}
-\begin{longtable}[]{@{}LYYYY@{}}
+\begin{tabular}{@{}LYYYY@{}}
 \toprule\noalign{}
 Outcome & PV, ever separated (β\textsubscript{s}) & PV, never separated (β\textsubscript{n}) & DV, Equation 3 & DV, reweighted β\textsubscript{n} \\
 \midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
 Employed full-time (pp) & \val{s01_ftemp} & \val{s02_ftemp} & \val{dvn_ftemp} & \val{dvnrw_ftemp} \\
 Not in the labour force (pp) & \val{s01_nilf} & \val{s02_nilf} & \val{dvn_nilf} & \val{dvnrw_nilf} \\
 Weekly hours & \val{s01_hrs} & \val{s02_hrs} & \val{dvn_hrs} & \val{dvnrw_hrs} \\
@@ -609,10 +615,12 @@ Household disposable equivalised income (\$) & \val{s01_r_hifdip_eq} & \val{s02_
 Government benefit transfers (\$) & \val{s01_r_bnfapt} & \val{s02_r_bnfapt} & \val{dvn_r_bnfapt} & \val{dvnrw_r_bnfapt} \\
 Net contribution to government (\$) & \val{s01_r_netcontrib} & \val{s02_r_netcontrib} & \val{dvn_r_netcontrib} & \val{dvnrw_r_netcontrib} \\
 SF-36 mental health & \val{s01_ghmh} & \val{s02_ghmh} & \val{dvn_ghmh} & \val{dvnrw_ghmh} \\
-\end{longtable}
+\bottomrule\noalign{}
+\end{tabular}
 }
 
 Notes: β\textsubscript{s} and β\textsubscript{n} from Tables 3 and 5. Columns 4 and 5 apply Equation 3 with p\textsubscript{s} = \val{p_s} and p\textsubscript{n} = \val{p_n}, using the raw and the reweighted never-separated estimates. Standard errors in parentheses treat p\textsubscript{s} and p\textsubscript{n} as known and β\textsubscript{s} and β\textsubscript{n} as independent. * p \textless{} 0.10, ** p \textless{} 0.05, *** p \textless{} 0.01.
+\end{keeptable}
 
 Both identifying assumptions, if violated, would most plausibly make these implied effects too small, so we read them as a lower bound on the cost of DV for women who leave violent relationships (Online Appendix OA.C).
 
@@ -647,16 +655,14 @@ Our main comparison group is women who never report PV while partnered. Even aft
 
 Table OA1 reports the five-year average effects for ever-separated women on full-time employment, non-participation and household disposable income under each alternative specification. \drafting{{[}The full set of outcomes, pre-trend p-values, numbers treated and minimum detectable effects go in Appendix Table A3.{]}} The estimate for full-time employment is remarkably stable: across the \val{rob_n} specifications that keep a reasonably large treated sample, it lies between \val{rob_ft_max} and \val{rob_ft_min} points, and both placebos are close to zero.
 
+\begin{keeptable}
 \textbf{Table OA1.} Robustness of the main estimates for ever-separated women (five-year average)
 
 {\small\setlength{\tabcolsep}{4pt}\setlength{\ycolw}{0.208\linewidth}
-\begin{longtable}[]{@{}LYYY@{}}
+\begin{tabular}{@{}LYYY@{}}
 \toprule\noalign{}
 Specification {[}spec{]} & Full-time (pp) & Not in labour force (pp) & HH disposable income (\$) \\
 \midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
 Main estimate {[}01{]} & \val{s01_ftemp} & \val{s01_nilf} & \val{s01_r_hifdip_eq} \\
 Separate 0--3 years after PV {[}10{]} & \val{s10_ftemp} & \val{s10_nilf} & \val{s10_r_hifdip_eq} \\
 Only years after first separation {[}12{]} & \val{s12_ftemp} & \val{s12_nilf} & \val{s12_r_hifdip_eq} \\
@@ -680,10 +686,12 @@ Window −5 to +6 {[}38{]} & \val{s38_ftemp} & \val{s38_nilf} & \val{s38_r_hifdi
 Anticipation: base two years before {[}39{]} & \val{s39_ftemp} & \val{s39_nilf} & \val{s39_r_hifdip_eq} \\
 Anticipation, never separated {[}39n{]} & \val{s39n_ftemp} & \val{s39n_nilf} & \val{s39n_r_hifdip_eq} \\
 Placebo: PV dated three years early {[}40{]} & \val{s40_ftemp} & \val{s40_nilf} & \val{s40_r_hifdip_eq} \\
-\end{longtable}
+\bottomrule\noalign{}
+\end{tabular}
 }
 
 Notes: Callaway--Sant'Anna doubly robust estimates; standard errors in parentheses. Specifications are described in Sections OA.A.1--OA.A.3. Spec 12 rests on few treated women and is shown for completeness. * p \textless{} 0.10, ** p \textless{} 0.05, *** p \textless{} 0.01.
+\end{keeptable}
 
 \hypertarget{oa.a.1-separation-status-and-the-timing-of-violence}{%
 \subsection{OA.A.1 Separation status and the timing of violence}\label{oa.a.1-separation-status-and-the-timing-of-violence}}
@@ -747,26 +755,26 @@ We check assumption (i), equal rates of non-domestic violence in the two groups,
 
 Table OA2 reports the implied effect of non-domestic violence, β\textsubscript{ND}, for assumed domestic shares among never-separated women, \emph{s}ₙ, between 0 and 0.5. Each value of \emph{s}ₙ implies a rate of non-domestic violence \emph{q} = \emph{p}ₙ(1 − \emph{s}ₙ) and hence a domestic share among ever-separated women \emph{s}ₛ = 1 − \emph{q}/\emph{p}ₛ, shown in the second column. Unlike β\textsubscript{DV}, which does not depend on \emph{s}ₙ, β\textsubscript{ND} does; at \emph{s}ₙ = 0 it equals the never-separated estimate β\textsubscript{n}, and it becomes less precise as \emph{s}ₙ rises.
 
+\begin{keeptable}
 \textbf{Table OA2.} Implied effect of non-domestic violence, by assumed domestic share among never-separated women (five-year average)
 
 {\small\setlength{\tabcolsep}{3pt}\setlength{\ycolw}{0.105\linewidth}
-\begin{longtable}[]{@{}LYYYYYYY@{}}
+\begin{tabular}{@{}LYYYYYYY@{}}
 \toprule\noalign{}
 \emph{s}ₙ & \emph{s}ₛ & Full-time (pp) & Not in labour force (pp) & Weekly hours & Wages (\$) & HH disposable income (\$) & Transfers (\$) \\
 \midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
 0.0 & \val{wnd_ss_0} & \val{wnd_n_ftemp_0} & \val{wnd_n_nilf_0} & \val{wnd_n_hrs_0} & \val{wnd_n_r_wage_0} & \val{wnd_n_r_hifdip_eq_0} & \val{wnd_n_r_bnfapt_0} \\
 0.1 & \val{wnd_ss_10} & \val{wnd_n_ftemp_10} & \val{wnd_n_nilf_10} & \val{wnd_n_hrs_10} & \val{wnd_n_r_wage_10} & \val{wnd_n_r_hifdip_eq_10} & \val{wnd_n_r_bnfapt_10} \\
 0.2 & \val{wnd_ss_20} & \val{wnd_n_ftemp_20} & \val{wnd_n_nilf_20} & \val{wnd_n_hrs_20} & \val{wnd_n_r_wage_20} & \val{wnd_n_r_hifdip_eq_20} & \val{wnd_n_r_bnfapt_20} \\
 0.3 & \val{wnd_ss_30} & \val{wnd_n_ftemp_30} & \val{wnd_n_nilf_30} & \val{wnd_n_hrs_30} & \val{wnd_n_r_wage_30} & \val{wnd_n_r_hifdip_eq_30} & \val{wnd_n_r_bnfapt_30} \\
 0.4 & \val{wnd_ss_40} & \val{wnd_n_ftemp_40} & \val{wnd_n_nilf_40} & \val{wnd_n_hrs_40} & \val{wnd_n_r_wage_40} & \val{wnd_n_r_hifdip_eq_40} & \val{wnd_n_r_bnfapt_40} \\
 0.5 & \val{wnd_ss_50} & \val{wnd_n_ftemp_50} & \val{wnd_n_nilf_50} & \val{wnd_n_hrs_50} & \val{wnd_n_r_wage_50} & \val{wnd_n_r_hifdip_eq_50} & \val{wnd_n_r_bnfapt_50} \\
-\end{longtable}
+\bottomrule\noalign{}
+\end{tabular}
 }
 
 Notes: β\textsubscript{ND} = (\emph{s}ₛβ\textsubscript{n} − \emph{s}ₙβ\textsubscript{s})/(\emph{s}ₛ − \emph{s}ₙ), using the main estimates β\textsubscript{s} and β\textsubscript{n} (Table 8), with \emph{p}ₛ = \val{p_s} and \emph{p}ₙ = \val{p_n}. Standard errors in parentheses treat β\textsubscript{s} and β\textsubscript{n} as independent. * p \textless{} 0.10, ** p \textless{} 0.05, *** p \textless{} 0.01.
+\end{keeptable}
 
 An external benchmark for the domestic share would come from a survey that identifies the perpetrator. For women of the same ages and years, the prevalence of physical partner abuse in the Australian Longitudinal Study on Women's Health, divided by the prevalence of PV in HILDA, would give an estimate of the domestic share of PV among young women that can be compared with \emph{s}ₛ and \emph{s}ₙ. \drafting{{[}Possible extension with Kristen Sobeck's ALSWH data.{]}}
 
@@ -797,16 +805,14 @@ Notes: See Figure 1. Women not in paid work are assigned zero hours.
 \hypertarget{oa.e-definitions-reference-periods-and-dating-of-violence}{%
 \section{OA.E Definitions, Reference Periods and Dating of Violence}\label{oa.e-definitions-reference-periods-and-dating-of-violence}}
 
+\begin{keeptable}
 \textbf{Table OA2.} Definitions, reference periods and dating rules
 
 {\small\setlength{\tabcolsep}{4pt}\setlength{\ycolw}{0.325\linewidth}
-\begin{longtable}[]{@{}LYY@{}}
+\begin{tabular}{@{}LYY@{}}
 \toprule\noalign{}
 Item & HILDA source & Reference period / rule \\
 \midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
 Physical violence & Self-completion life events: `Victim of physical violence (e.g., assault)' (levio) & Past 12 months; asked from wave 2 \\
 Quarter of violence & levioq1--levioq4 & 0--3, 4--6, 7--9, 10--12 months before interview; reported for 90\% of PV reports \\
 Partnered & Household roster (link\_partner) & Co-resident partner at this or the previous interview; female partners excluded \\
@@ -824,10 +830,12 @@ Government transfers & bnfapt & Previous financial year \\
 Parenting Payment, child support & bnfpar \textgreater{} 0, oifchs \textgreater{} 0 & Any receipt in the previous financial year \\
 Income tax & tifefp − tifdip & Previous financial year \\
 Hourly wage & Current weekly gross wages (wscei) / current usual weekly hours & At interview; interview-quarter prices \\
-\end{longtable}
+\bottomrule\noalign{}
+\end{tabular}
 }
 
 Notes: Counts from the December 2026 run on General Release 22 \drafting{{[}confirm after the final run{]}}. Financial-year items at wave t refer to the year ending 30 June of the interview year; most interviews take place between August and December, so at e = 0 these items largely overlap the 12 months covered by the violence question, while those at e = −1 end before it.
+\end{keeptable}
 
 \drafting{{[}Drafting notes below: delete before submission.{]}}
 
@@ -840,54 +848,6 @@ Notes: Counts from the December 2026 run on General Release 22 \drafting{{[}conf
 \tightlist
 \item
   \textbf{HonestDiD} \citep{rambachan2023}. For full-time employment, the robust confidence interval for the average post-PV effect includes zero once post-PV violations of parallel trends are allowed to reach a quarter of the largest pre-PV violation (\(\bar{M}\) = 0.25), under every version we tried: the full pre-period, the pre-period restricted to e = −4 to −2, and with e = −5 and −4 binned. Under a smoothness restriction with M = 0 the interval runs from −15.3 to +2.2 points. In every case the robust intervals stay centred around −6 to −7 points. They widen because the pre-event coefficients are imprecisely estimated, not because the pre-trends point towards a spurious effect. Household disposable income is robust up to \(\bar{M}\) = 0.25, and transfers up to \(\bar{M}\) = 0.5 and to smoothness violations of up to a quarter of a standard error. Hours and wages break down below \(\bar{M}\) = 0.25. With about 345 treated women, both pre-trend tests and this sensitivity analysis have little power \citep{roth2022}. We therefore rely on the event-study figures, the placebo tests, the imputation estimates and the null never-separated estimates as the main evidence for parallel trends, and report the HonestDiD results here.
-\end{itemize}
-
-\hypertarget{drafting-appendix-a-tables-to-be-filled-from-the-re-run}{%
-\section{Drafting Appendix A: Tables to Be Filled from the Re-run}\label{drafting-appendix-a-tables-to-be-filled-from-the-re-run}}
-
-\begin{itemize}
-\item
-  \textbf{Table A1.} Sample construction (table\_samplecounts.xlsx).
-\item
-  \textbf{Table A2.} Pre-event characteristics of treated and control women by group, unweighted and reweighted (table\_descriptives.xlsx; balance check in the log).
-\item
-  \textbf{Table A3.} Robustness: five-year average effects, pre-trend p-values, numbers treated and MDEs by specification (sepchecks\_results.xlsx).
-\item
-  \textbf{Table A4.} Wald decomposition: β\textsubscript{DV} with raw and reweighted never-separated estimates; β\textsubscript{ND} by assumed domestic share (wald\textsubscript{dv}.xlsx, wald\textsubscript{nd}.xlsx).
-\item
-  \textbf{Table A5.} Attrition: effect of PV on leaving the survey (attrition.rtf).
-\item
-  \textbf{Figure A3.} Partnership-dated event studies for household income, wages and mental health (cohab\_results\textsubscript{C}.xlsx).
-\item
-  \textbf{Unpublished appendix.} HonestDiD sensitivity plots (honestdid\_*.svg): relative magnitudes, restricted pre-period, binned pre-period and smoothness.
-\end{itemize}
-
-\hypertarget{drafting-appendix-b-inconsistencies-found-across-the-source-files}{%
-\section{Drafting Appendix B: Inconsistencies Found Across the Source Files}\label{drafting-appendix-b-inconsistencies-found-across-the-source-files}}
-
-The following need to be resolved before submission. Each is also flagged in the text.
-
-\begin{itemize}
-\item
-  \textbf{Table 3 column headings.} In both the July 2024 note and slide 19, the column with significant effects is headed `No' (never separated), while the text says these are the ever-separated results.
-\item
-  \textbf{Full-time employment estimate.} Reported as −0.055 (Table 2), −5.2 points (`Table 1' in the text) and −0.0523 (footnote).
-\item
-  \textbf{Base for the 18\% decline.} The text says `30.5\% of these women were in employment'; 0.055/0.305 = 18\% only if 30.5\% is the full-time employment rate.
-\item
-  \textbf{Domestic share of PV.} 76.5\% and a factor of 1.3 in the July note; `around 80\%' on slide 23; 1.25 used as a conservative rule of thumb.
-\item
-  \textbf{Matching variables.} Slides include cumulative partner history; the July note does not.
-\item
-  \textbf{Age at which the violence question is asked.} 15 in the July note; 16+ on slide 8.
-\item
-  \textbf{Reference period.} Slides say t = −1; the July note says the comparison is with `the previous 4 periods'.
-\item
-  \textbf{p-value in Table 1.} The table reports p \textless{} 0.001; the text says `p-value 0.001'.
-\item
-  \textbf{Slide 10--11 typo.} The count for 3 waves among ever-separated women reads `K'; the note gives 54.
-\item
-  \textbf{\citet{adams2024}.} Dated 2023 on slide 7. The slide's summary (employment −4\%, earnings −5 to −6\%, more disability insurance claims) does not match the published paper: −4\% and −6\% are their descriptive falls in the year after cohabitation, their matched estimates are −6.7 points and −12\%, and the paper does not report disability insurance effects; the disability insurance result appears to come from \citet{bhuller2024}, as summarised in \citet{sobeck2025}. Corrected in the text.
 \end{itemize}
 
 \end{document}
