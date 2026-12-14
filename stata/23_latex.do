@@ -98,6 +98,18 @@ void filltex(string scalar texin, string scalar texout, string scalar repo)
 		t = substr(t, 1, j - 1) + substr(t, j + j2, .)
 	}
 	t = subinstr(t, "\input{numbers.tex}", "")
+	// Word: number equations by hand, since pandoc ignores \label and \ref
+	n = 0
+	while ((j = strpos(t, "\begin{equation}\label{")) > 0) {
+		n++
+		rest = substr(t, j + 23, .)
+		j2 = strpos(rest, "}")
+		nm = substr(rest, 1, j2 - 1)
+		rest = substr(rest, j2 + 1, .)
+		pos = strpos(rest, "\end{equation}")
+		t = substr(t, 1, j - 1) + "\[" + substr(rest, 1, pos - 1) + " \qquad (" + strofreal(n) + ")\]" + substr(rest, pos + 14, .)
+		t = subinstr(t, "\ref{" + nm + "}", strofreal(n))
+	}
 	t = subinstr(t, "\begin{keeptable}", "")
 	t = subinstr(t, "\end{keeptable}", "")
 	// event-study figures: \esfig{name}{fallback} -> the new figure if it exists, else the older image
